@@ -1,0 +1,307 @@
+SWAYAM’S INCIDENT   /   PROLOGUE
+Voice recording guide
+
+Record only your lines. The cue and direction are for context. Times are the available scene windows. Leave a short silence at each end. Keep a natural pace.
+Use a quiet room and a consistent mic distance. Record in the browser or with a voice memo app. Name each file with its line ID. Send the original recordings or a ZIP to the director.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PRANAY   /   9 lines
+
+pranay-01   ·   On the quad   ·   3.3 s
+Direction   Get his attention gently. You saw what happened in class.
+
+“Swayam.”
+
+
+pranay-02   ·   On the quad   ·   3.3 s
+Cue   Pranay — Swayam.
+Direction   Start to say something, then lose the words.
+
+“Dude, I…”
+
+
+pranay-03   ·   On the quad   ·   3.78 s
+Cue   Pranay — Dude, I…
+Direction   Let him know you were there.
+
+“I saw what happened in there.”
+
+
+pranay-04   ·   On the quad   ·   4.22 s
+Cue   Pranay — I saw what happened in there.
+Direction   Lower your voice. Make sure he knows you believe him.
+
+“I saw what the professor did to you.”
+
+
+pranay-05   ·   On the quad   ·   4.97 s
+Cue   Swayam — I need to sit down.
+Direction   Give him something practical to do. Point toward the bench.
+
+“Yeah. Come on, there’s a bench right over there.”
+
+
+pranay-06   ·   Back at the bench   ·   2.39 s
+Direction   Sit close. Answer his silence.
+
+“I know, man.”
+
+
+pranay-07   ·   Back at the bench   ·   3.64 s
+Cue   Pranay — I know, man.
+Direction   Say it slowly. He needs to hear it again.
+
+“I saw what the professor did.”
+
+
+pranay-08   ·   Back at the bench   ·   3.37 s
+Cue   Pranay — I saw what the professor did.
+Direction   Be honest. Let the silence after the line do the work.
+
+“It’s not gonna be okay.”
+
+
+pranay-09   ·   Back at the bench   ·   2.95 s
+Cue   Pranay — It’s not gonna be okay.
+Direction   A quiet last thought between friends. Let it land.
+
+“Just appreciate it.”
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SWAYAM   /   16 lines
+
+swayam-01   ·   Hallway   ·   2.04 s
+Direction   Fold the paper as you say this to yourself. Class is starting.
+
+“Okay. Gotta put this away.”
+
+
+swayam-02   ·   Outside class   ·   3.3 s
+Cue   Mira — Hey, Swayam. You dropped your paper.
+Direction   Distracted. You barely register her.
+
+“Oh. Thanks.”
+
+
+swayam-03   ·   Outside class   ·   3.46 s
+Cue   Mira — Why are you asking people for free fetuses?
+Direction   You’re trying to laugh it off.
+
+“It’s… it’s satire, Mira.”
+
+
+swayam-04   ·   Outside class   ·   4.97 s
+Cue   Swayam — It’s… it’s satire, Mira.
+Direction   Brush it off and try to leave.
+
+“It’s not that deep. Thanks for bringing it back.”
+
+
+swayam-05   ·   Outside class   ·   3.84 s
+Cue   Mira — Hey. Are you okay? You’re shaking.
+Direction   End the conversation quietly.
+
+“I don’t want to talk about it.”
+
+
+swayam-06   ·   On the quad   ·   3.3 s
+Cue   Pranay — I saw what the professor did to you.
+Direction   You’re struggling to stay upright.
+
+“I need to sit down.”
+
+
+swayam-07   ·   By the bench   ·   1.8 s
+Direction   You spot the red scarf.
+
+“Cindy?”
+
+
+swayam-08   ·   By the bench   ·   2.55 s
+Cue   Swayam — Cindy?
+Direction   Make up your mind, under your breath.
+
+“I’m gonna do this.”
+
+
+swayam-09   ·   By the bench   ·   3.38 s
+Cue   Cindy — It’s… concerning.
+Direction   Say it directly, as if the decision is already made.
+
+“Cindy, I need to consume you to make a baby.”
+
+
+swayam-10   ·   Rooftop   ·   2.49 s
+Direction   You’ve caught up. Take a breath, then speak quietly.
+
+“Sorry. I have to do this.”
+
+
+swayam-11   ·   Driveway   ·   2.63 s
+Direction   You just landed. The urgency hits on the second sentence.
+
+“I have to give birth. Right now.”
+
+
+swayam-12   ·   Driveway   ·   4.08 s
+Cue   Swayam — I have to give birth. Right now.
+Direction   Try to get it all out in one breath.
+
+“Before what the professor did to me gets to my baby.”
+
+
+swayam-13   ·   Bedroom   ·   1.83 s
+Direction   It sinks in. Almost no voice.
+
+“Oh, fuck.”
+
+
+swayam-14   ·   Bedroom   ·   3.31 s
+Cue   Swayam — Oh, fuck.
+Direction   Say her name for the first time since the rooftop.
+
+“Cindy died for what?”
+
+
+swayam-15   ·   Bedroom   ·   3.12 s
+Cue   Swayam — Cindy died for what?
+Direction   The question is for yourself.
+
+“What have I accomplished?”
+
+
+swayam-16   ·   Bedroom   ·   3.38 s
+Cue   Swayam — What have I accomplished?
+Direction   You’re too exhausted to raise your voice.
+
+“My life is over.”
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+MIRA   /   4 lines
+
+mira-01   ·   Outside class   ·   4.22 s
+Direction   Call out from a few steps away.
+
+“Hey, Swayam. You dropped your paper.”
+
+
+mira-02   ·   Outside class   ·   3.3 s
+Cue   Swayam — Oh. Thanks.
+Direction   You recognize the byline.
+
+“Wait. You wrote this?”
+
+
+mira-03   ·   Outside class   ·   4.66 s
+Cue   Mira — Wait. You wrote this?
+Direction   Read the ad back to him in disbelief.
+
+“Why are you asking people for free fetuses?”
+
+
+mira-04   ·   Outside class   ·   4.09 s
+Cue   Swayam — It’s not that deep. Thanks for bringing it back.
+Direction   You see his hands shaking. Let your voice soften.
+
+“Hey. Are you okay? You’re shaking.”
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CINDY   /   4 lines
+
+cindy-01   ·   By the bench   ·   3.6 s
+Cue   Swayam — I’m gonna do this.
+Direction   Recognize a classmate. Hesitate at the title.
+
+“Swayam? I read your piece in Nigglect News.”
+
+
+cindy-02   ·   By the bench   ·   2.6 s
+Cue   Cindy — Swayam? I read your piece in Nigglect News.
+Direction   Pick the kindest word you can find.
+
+“It’s… concerning.”
+
+
+cindy-03   ·   By the bench   ·   1.3 s
+Cue   Swayam — Cindy, I need to consume you to make a baby.
+Direction   One quick beat of disbelief as he grabs your arms.
+
+“Bro, what?”
+
+
+cindy-04   ·   By the bench   ·   2.19 s
+Cue   Cindy — Bro, what?
+Direction   Push him away. Put the emphasis on “away.”
+
+“Ew! Get away from me!”
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STUDENTS   /   10 lines
+
+students-01   ·   Philosophy class   ·   2.01 s
+Direction   Talk to the person beside you at a normal volume.
+
+“Did you finish the reading?”
+
+
+students-02   ·   Philosophy class   ·   1.99 s
+Cue   Students — Did you finish the reading?
+Direction   Talk to the person beside you at a normal volume.
+
+“Wait, we had a reading?”
+
+
+students-03   ·   Philosophy class   ·   2.05 s
+Direction   Talk to the person beside you at a normal volume.
+
+“Is somebody sitting here?”
+
+
+students-04   ·   Philosophy class   ·   1.38 s
+Cue   Students — Is somebody sitting here?
+Direction   Talk to the person beside you at a normal volume.
+
+“No, go ahead.”
+
+
+students-05   ·   Campus   ·   2.42 s
+Direction   Talk to the person beside you at a normal volume.
+
+“I thought the library was open late.”
+
+
+students-06   ·   Campus   ·   2.04 s
+Cue   Students — I thought the library was open late.
+Direction   Talk to the person beside you at a normal volume.
+
+“Only during finals.”
+
+
+students-07   ·   Campus   ·   2.4 s
+Direction   Talk to the person beside you at a normal volume.
+
+“You still going to the game tonight?”
+
+
+students-08   ·   Campus   ·   2.01 s
+Cue   Students — You still going to the game tonight?
+Direction   Talk to the person beside you at a normal volume.
+
+“Yeah, I’ll meet you there.”
+
+
+students-09   ·   Campus   ·   2.55 s
+Direction   Talk to the person beside you at a normal volume.
+
+“Hold up. I left my bag upstairs.”
+
+
+students-10   ·   Campus   ·   2.09 s
+Cue   Students — Hold up. I left my bag upstairs.
+Direction   Talk to the person beside you at a normal volume.
+
+“All right, I’ll wait here.”

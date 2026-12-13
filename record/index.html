@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111d31">
+<link rel="icon" href="data:,">
+<title>Swayam’s Incident · Recording booth</title>
+<style>
+*{box-sizing:border-box}html{background:#101c2e;color:#fcf5e8;font:16px/1.5 system-ui,sans-serif;color-scheme:dark}
+body{margin:0;background:radial-gradient(ellipse at top right,#26364e,transparent 70%);min-height:100vh}
+main{width:min(100% - 36px,850px);margin:auto;padding:clamp(18px,5vh,64px) 0 40px}
+header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:italic 500 clamp(24px,5vw,40px)/1.2 Georgia;margin:0}small,label,.eyebrow{font:700 13px/1.4 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase}
+small,.gold,a{color:#faca72}a{text-underline-offset:4px}button,select{font:600 16px system-ui;cursor:pointer;background:#20314a;color:inherit;border:1px solid #52627a;border-radius:9px;min-height:46px;padding:10px 17px}
+button:hover:enabled,select:hover{filter:brightness(1.13)}button:disabled,select:disabled{opacity:.48;cursor:default}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #90deec;outline-offset:4px}
+nav{margin:24px 0 12px}nav label{display:flex;align-items:center;gap:10px}#count{font-size:15px;color:#d4e1ec}
+progress{width:100%;height:5px;display:block;accent-color:#ffc76e;border:0;border-radius:5px;overflow:hidden}
+progress::-webkit-progress-bar{background:#405068}progress::-webkit-progress-value{background:#ffc76e}
+article{margin:16px 0 18px;background:#fff5df;color:#172236;border-radius:13px;padding:clamp(18px,4vw,35px);box-shadow:0 15px 45px #03091433}
+article .row{color:#815125}#cue{color:#505767;font-size:15px;margin:19px 0 0}
+blockquote{font:500 clamp(32px,5.1vw,52px)/1.13 Georgia;letter-spacing:-.025em;margin:24px 0;text-wrap:balance}
+#note{margin:0;color:#39485e}#line{width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;min-width:0}
+#rec{background:#fa7058;border-color:transparent;color:#190f11;min-width:153px}
+#rec.live{background:#ffca74}#rec::before{content:"";display:inline-block;width:13px;height:13px;background:currentColor;border-radius:50%;margin-right:9px}
+#rec.live::before{border-radius:2px}#next,#export{background:#ffd185;color:#132136;border-color:transparent}
+#info{min-height:24px;margin:14px 0;color:#d9e6f4}audio{height:43px;width:100%;margin:14px 0 0}
+#meter{height:8px;flex:1;min-width:55px;accent-color:#85d6bc}#meter::-webkit-progress-value{background:#85d6bc}
+#timer{font:16px ui-monospace,monospace;font-variant-numeric:tabular-nums}footer{border-top:1px solid #47536b;padding-top:20px;margin-top:20px}
+p.help{color:#bec9d9;font-size:15px;max-width:76ch}#choice{flex:1;min-width:100px}
+@media(max-width:540px){main{width:calc(100% - 28px)}button,select{padding:9px 12px}nav{margin:18px 0 12px}#choice{order:-1;flex:1 1 100%}header{gap:5px}#rec{min-width:132px}footer{gap:10px}#count{font-size:14px}}
+</style>
+<main>
+<header><h1>Swayam’s Incident</h1><small>Recording booth</small></header>
+<nav><label>Role <select id="role"></select></label><span id="count"></span></nav>
+<progress id="done" aria-label="Recording progress"></progress>
+<article>
+<div class="row eyebrow"><span id="scene"></span><span id="window"></span></div>
+<p id="cue"></p><blockquote id="text"></blockquote><p id="note"></p>
+</article>
+<div class="row"><button id="rec">Record</button><progress id="meter" max="1" value="0" aria-label="Microphone level"></progress><span id="timer">0.0 s</span></div>
+<audio controls hidden id="audio"></audio>
+<p id="info" role="status"></p>
+<div class="row"><button id="prev">Previous</button><div id="choice"><select id="line" aria-label="Choose line"></select></div><button id="next">Next</button></div>
+<footer><button id="export">Download ZIP</button><button id="share" hidden>Share ZIP</button><a href="Cast-script.txt" download>Full script</a></footer>
+<p class="help">Choose your character. Record just the large line in a quiet room. Leave a short pause on either side. The time is a guide. Listen back and re-record if needed. Each new take replaces the previous one for that line.</p>
+<p class="help">Recordings stay in this browser. Download your ZIP before clearing browser data or leaving private browsing, then send it to the director. Nothing uploads automatically.</p>
+</main>
+<script>
+const roles={"Pranay":[{"id":"pranay-01","scene":"On the quad","text":"Swayam.","cue":"","note":"Get his attention gently. You saw what happened in class.","seconds":3.3},{"id":"pranay-02","scene":"On the quad","text":"Dude, I…","cue":"Pranay — Swayam.","note":"Start to say something, then lose the words.","seconds":3.3},{"id":"pranay-03","scene":"On the quad","text":"I saw what happened in there.","cue":"Pranay — Dude, I…","note":"Let him know you were there.","seconds":3.78},{"id":"pranay-04","scene":"On the quad","text":"I saw what the professor did to you.","cue":"Pranay — I saw what happened in there.","note":"Lower your voice. Make sure he knows you believe him.","seconds":4.22},{"id":"pranay-05","scene":"On the quad","text":"Yeah. Come on, there’s a bench right over there.","cue":"Swayam — I need to sit down.","note":"Give him something practical to do. Point toward the bench.","seconds":4.97},{"id":"pranay-06","scene":"Back at the bench","text":"I know, man.","cue":"","note":"Sit close. Answer his silence.","seconds":2.39},{"id":"pranay-07","scene":"Back at the bench","text":"I saw what the professor did.","cue":"Pranay — I know, man.","note":"Say it slowly. He needs to hear it again.","seconds":3.64},{"id":"pranay-08","scene":"Back at the bench","text":"It’s not gonna be okay.","cue":"Pranay — I saw what the professor did.","note":"Be honest. Let the silence after the line do the work.","seconds":3.37},{"id":"pranay-09","scene":"Back at the bench","text":"Just appreciate it.","cue":"Pranay — It’s not gonna be okay.","note":"A quiet last thought between friends. Let it land.","seconds":2.95}],"Swayam":[{"id":"swayam-01","scene":"Hallway","text":"Okay. Gotta put this away.","cue":"","note":"Fold the paper as you say this to yourself. Class is starting.","seconds":2.04},{"id":"swayam-02","scene":"Outside class","text":"Oh. Thanks.","cue":"Mira — Hey, Swayam. You dropped your paper.","note":"Distracted. You barely register her.","seconds":3.3},{"id":"swayam-03","scene":"Outside class","text":"It’s… it’s satire, Mira.","cue":"Mira — Why are you asking people for free fetuses?","note":"You’re trying to laugh it off.","seconds":3.46},{"id":"swayam-04","scene":"Outside class","text":"It’s not that deep. Thanks for bringing it back.","cue":"Swayam — It’s… it’s satire, Mira.","note":"Brush it off and try to leave.","seconds":4.97},{"id":"swayam-05","scene":"Outside class","text":"I don’t want to talk about it.","cue":"Mira — Hey. Are you okay? You’re shaking.","note":"End the conversation quietly.","seconds":3.84},{"id":"swayam-06","scene":"On the quad","text":"I need to sit down.","cue":"Pranay — I saw what the professor did to you.","note":"You’re struggling to stay upright.","seconds":3.3},{"id":"swayam-07","scene":"By the bench","text":"Cindy?","cue":"","note":"You spot the red scarf.","seconds":1.8},{"id":"swayam-08","scene":"By the bench","text":"I’m gonna do this.","cue":"Swayam — Cindy?","note":"Make up your mind, under your breath.","seconds":2.55},{"id":"swayam-09","scene":"By the bench","text":"Cindy, I need to consume you to make a baby.","cue":"Cindy — It’s… concerning.","note":"Say it directly, as if the decision is already made.","seconds":3.38},{"id":"swayam-10","scene":"Rooftop","text":"Sorry. I have to do this.","cue":"","note":"You’ve caught up. Take a breath, then speak quietly.","seconds":2.49},{"id":"swayam-11","scene":"Driveway","text":"I have to give birth. Right now.","cue":"","note":"You just landed. The urgency hits on the second sentence.","seconds":2.63},{"id":"swayam-12","scene":"Driveway","text":"Before what the professor did to me gets to my baby.","cue":"Swayam — I have to give birth. Right now.","note":"Try to get it all out in one breath.","seconds":4.08},{"id":"swayam-13","scene":"Bedroom","text":"Oh, fuck.","cue":"","note":"It sinks in. Almost no voice.","seconds":1.83},{"id":"swayam-14","scene":"Bedroom","text":"Cindy died for what?","cue":"Swayam — Oh, fuck.","note":"Say her name for the first time since the rooftop.","seconds":3.31},{"id":"swayam-15","scene":"Bedroom","text":"What have I accomplished?","cue":"Swayam — Cindy died for what?","note":"The question is for yourself.","seconds":3.12},{"id":"swayam-16","scene":"Bedroom","text":"My life is over.","cue":"Swayam — What have I accomplished?","note":"You’re too exhausted to raise your voice.","seconds":3.38}],"Mira":[{"id":"mira-01","scene":"Outside class","text":"Hey, Swayam. You dropped your paper.","cue":"","note":"Call out from a few steps away.","seconds":4.22},{"id":"mira-02","scene":"Outside class","text":"Wait. You wrote this?","cue":"Swayam — Oh. Thanks.","note":"You recognize the byline.","seconds":3.3},{"id":"mira-03","scene":"Outside class","text":"Why are you asking people for free fetuses?","cue":"Mira — Wait. You wrote this?","note":"Read the ad back to him in disbelief.","seconds":4.66},{"id":"mira-04","scene":"Outside class","text":"Hey. Are you okay? You’re shaking.","cue":"Swayam — It’s not that deep. Thanks for bringing it back.","note":"You see his hands shaking. Let your voice soften.","seconds":4.09}],"Cindy":[{"id":"cindy-01","scene":"By the bench","text":"Swayam? I read your piece in Nigglect News.","cue":"Swayam — I’m gonna do this.","note":"Recognize a classmate. Hesitate at the title.","seconds":3.6},{"id":"cindy-02","scene":"By the bench","text":"It’s… concerning.","cue":"Cindy — Swayam? I read your piece in Nigglect News.","note":"Pick the kindest word you can find.","seconds":2.6},{"id":"cindy-03","scene":"By the bench","text":"Bro, what?","cue":"Swayam — Cindy, I need to consume you to make a baby.","note":"One quick beat of disbelief as he grabs your arms.","seconds":1.3},{"id":"cindy-04","scene":"By the bench","text":"Ew! Get away from me!","cue":"Cindy — Bro, what?","note":"Push him away. Put the emphasis on “away.”","seconds":2.19}],"Students":[{"id":"students-01","scene":"Philosophy class","text":"Did you finish the reading?","cue":"","note":"Talk to the person beside you at a normal volume.","seconds":2.01},{"id":"students-02","scene":"Philosophy class","text":"Wait, we had a reading?","cue":"Students — Did you finish the reading?","note":"Talk to the person beside you at a normal volume.","seconds":1.99},{"id":"students-03","scene":"Philosophy class","text":"Is somebody sitting here?","cue":"","note":"Talk to the person beside you at a normal volume.","seconds":2.05},{"id":"students-04","scene":"Philosophy class","text":"No, go ahead.","cue":"Students — Is somebody sitting here?","note":"Talk to the person beside you at a normal volume.","seconds":1.38},{"id":"students-05","scene":"Campus","text":"I thought the library was open late.","cue":"","note":"Talk to the person beside you at a normal volume.","seconds":2.42},{"id":"students-06","scene":"Campus","text":"Only during finals.","cue":"Students — I thought the library was open late.","note":"Talk to the person beside you at a normal volume.","seconds":2.04},{"id":"students-07","scene":"Campus","text":"You still going to the game tonight?","cue":"","note":"Talk to the person beside you at a normal volume.","seconds":2.4},{"id":"students-08","scene":"Campus","text":"Yeah, I’ll meet you there.","cue":"Students — You still going to the game tonight?","note":"Talk to the person beside you at a normal volume.","seconds":2.01},{"id":"students-09","scene":"Campus","text":"Hold up. I left my bag upstairs.","cue":"","note":"Talk to the person beside you at a normal volume.","seconds":2.55},{"id":"students-10","scene":"Campus","text":"All right, I’ll wait here.","cue":"Students — Hold up. I left my bag upstairs.","note":"Talk to the person beside you at a normal volume.","seconds":2.09}]}
+const el=id=>document.getElementById(id),player=el('audio'),role=el('role'),select=el('line'),rec=el('rec')
+const data=new Map()
+let i=0,busy=false,db,session,url
+const lines=()=>roles[role.value],current=()=>lines()[i]
+const status=text=>el('info').textContent=text
+for(const name in roles)role.add(new Option(name,name))
+role.value=Object.keys(roles).find(k=>k.toLowerCase()===location.hash.slice(1).toLowerCase())||'Pranay'
+function buttons(){
+  role.disabled=select.disabled=busy
+  el('prev').disabled=busy||!i
+  el('next').disabled=busy||i+1===lines().length
+  const n=lines().filter(x=>data.has(x.id)).length
+  el('done').max=lines().length
+  el('done').value=n
+  el('count').textContent=n+' of '+lines().length+' recorded'
+  el('export').disabled=el('share').disabled=busy||!n
+  rec.disabled=busy&&!session
+  rec.classList.toggle('live',!!session)
+  rec.textContent=session?'Stop':data.has(current().id)?'Record again':'Record'
+}
+function show(){
+  const l=current(),take=data.get(l.id)
+  player.pause()
+  if(url)URL.revokeObjectURL(url)
+  player.hidden=!take
+  if(take)player.src=url=URL.createObjectURL(take.wav)
+  else player.removeAttribute('src')
+  select.replaceChildren(...lines().map((x,k)=>new Option((data.has(x.id)?'✓ ':'')+(k+1)+'. '+x.text,k)))
+  select.value=i
+  el('scene').textContent=l.scene+'  /  '+l.id.split('-').pop()
+  el('window').textContent=l.seconds+' s window'
+  el('text').textContent='“'+l.text+'”'
+  el('cue').hidden=!l.cue
+  el('cue').textContent='Cue   '+l.cue
+  el('note').textContent=l.note
+  el('timer').textContent=(take?.length||0).toFixed(1)+' s'
+  status(take?(take.peak<.015?'Very quiet. Check your microphone.':take.length>l.seconds+.8?'Long take. Check the timing on playback.':'Take ready. Listen back or go to the next line.'):'Ready when you are.')
+  if(!db)status('Local storage unavailable. Download before leaving.')
+  buttons()
+}
+role.onchange=()=>{i=0;location.hash=role.value.toLowerCase();show()}
+el('prev').onclick=()=>{i--;show()}
+el('next').onclick=()=>{i++;show()}
+select.onchange=()=>{i=Number(select.value);show()}
+function save(id,take){
+  data.set(id,take)
+  if(!db)return
+  try{
+    const tx=db.transaction('takes','readwrite')
+    tx.onabort=()=>status('Storage full. Download your ZIP before leaving.')
+    tx.objectStore('takes').put(take,id)
+  }catch{db=null}
+}
+// Decode the browser's native recording into a 16-bit PCM mono WAV.
+function wav(buffer){
+  const n=buffer.length,sr=buffer.sampleRate,bytes=new Uint8Array(44+n*2),v=new DataView(bytes.buffer)
+  const put=(p,x)=>v.setUint32(p,x,true),word=(p,x)=>v.setUint16(p,x,true)
+  for(const [p,t] of [[0,'RIFF'],[8,'WAVEfmt '],[36,'data']])bytes.set(new TextEncoder().encode(t),p)
+  put(4,36+n*2);put(16,16);word(20,1);word(22,1);put(24,sr);put(28,sr*2);word(32,2);word(34,16);put(40,n*2)
+  const samples=buffer.getChannelData(0)
+  let peak=0
+  for(let j=0;j<n;j++){
+    peak=Math.max(peak,Math.abs(samples[j]))
+    v.setInt16(44+j*2,Math.max(-32768,Math.min(32767,Math.round(samples[j]*32767))),true)
+  }
+  return {wav:new Blob([bytes],{type:'audio/wav'}),peak,length:n/sr,text:current().text}
+}
+function stop(){
+  if(!session)return
+  const s=session
+  session=null
+  buttons()
+  if(s.state==='recording')s.stop()
+}
+rec.onclick=async()=>{
+  if(session){stop();return}
+  if(busy)return
+  player.pause()
+  busy=true;buttons()
+  let stream,ctx
+  try{
+    if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('unsupported')
+    status('Waiting for microphone access…')
+    ctx=new AudioContext()
+    await ctx.resume()
+    stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
+    const source=ctx.createMediaStreamSource(stream),meter=ctx.createAnalyser()
+    meter.fftSize=1024;source.connect(meter)
+    const a=new Float32Array(meter.fftSize),chunks=[]
+    const s=new MediaRecorder(stream,{audioBitsPerSecond:192000})
+    s.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)}
+    s.onstop=async()=>{
+      session=null;buttons()
+      stream.getTracks().forEach(t=>t.stop())
+      el('meter').value=0
+      let error=''
+      try{
+        const buffer=await ctx.decodeAudioData(await new Blob(chunks,{type:s.mimeType}).arrayBuffer())
+        if(buffer.duration<.2)throw Error()
+        save(current().id,wav(buffer))
+      }catch{error='Could not read that take. Try a longer recording.'}
+      ctx.close()
+      busy=false;show()
+      if(error)status(error)
+    }
+    s.start();session=s;buttons()
+    const start=performance.now()
+    status('Recording… Press Stop when finished.')
+    function tick(){
+      if(session!==s)return
+      const seconds=(performance.now()-start)/1000
+      el('timer').textContent=seconds.toFixed(1)+' s'
+      meter.getFloatTimeDomainData(a)
+      el('meter').value=Math.min(1,Math.max(...a)*3)
+      if(seconds>=45)stop()
+      else requestAnimationFrame(tick)
+    }
+    tick()
+  }catch(e){
+    stream?.getTracks().forEach(t=>t.stop());ctx?.close()
+    session=null;busy=false;buttons()
+    status(e.message==='unsupported'?'Open this page in Chrome or Safari, or use the script with a voice memo app.':'Check your microphone and allow access, then try again.')
+  }
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+// Store uncompressed WAV entries with their CRCs. No remote library or server.
+async function zip(entries){
+  const files=[],directory=[]
+  let offset=0,size=0
+  const table=Array.from({length:256},(_,n)=>{
+    for(let j=0;j<8;j++)n=(n>>>1)^((n&1)?0xedb88320:0)
+    return n
+  })
+  function header(...fields){
+    const out=[]
+    for(const [value,n=2] of fields)for(let k=0;k<n;k++)out.push((value>>>(8*k))&255)
+    return new Uint8Array(out)
+  }
+  for(const [name,blob] of entries){
+    const bytes=new Uint8Array(await blob.arrayBuffer()),label=new TextEncoder().encode(name)
+    let crc=-1
+    for(const b of bytes)crc=table[(crc^b)&255]^(crc>>>8)
+    const meta=[[20],[0],[0],[0],[33],[~crc,4],[bytes.length,4],[bytes.length,4],[label.length],[0]]
+    const local=header([0x04034b50,4],...meta)
+    const central=header([0x02014b50,4],[20],...meta,[0],[0],[0],[0,4],[offset,4])
+    files.push(local,label,bytes);directory.push(central,label)
+    size+=central.length+label.length
+    offset+=local.length+label.length+bytes.length
+  }
+  const end=header([0x06054b50,4],[0],[0],[entries.length],[entries.length],[size,4],[offset,4],[0])
+  return new File([...files,...directory,end],role.value+'-recordings.zip',{type:'application/zip'})
+}
+async function exportFiles(share){
+  busy=true;buttons()
+  try{
+    const list=lines().filter(x=>data.has(x.id))
+    const entries=list.map(x=>[x.id+'.wav',data.get(x.id).wav])
+    entries.push(['lines.txt',new Blob([list.map(x=>x.id+'.wav   '+x.text).join('\n')])])
+    const file=await zip(entries)
+    if(share)await navigator.share({files:[file]})
+    else{
+      const a=document.createElement('a')
+      a.href=URL.createObjectURL(file);a.download=file.name;a.click()
+      setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+    }
+    status(file.name+' includes '+list.length+' of '+lines().length+' lines.')
+  }catch{status('Could not share. Download the ZIP and send it as a file.')}
+  finally{busy=false;buttons()}
+}
+el('export').onclick=()=>exportFiles(false)
+el('share').onclick=()=>exportFiles(true)
+el('share').hidden=!navigator.canShare?.({files:[new File(['a'],'test.zip',{type:'application/zip'})]})
+busy=true;buttons()
+function ready(){busy=false;show()}
+try{
+  const request=indexedDB.open('incident-booth-v1',1)
+  request.onupgradeneeded=()=>request.result.createObjectStore('takes')
+  request.onerror=ready
+  request.onsuccess=()=>{
+    db=request.result
+    const cursor=db.transaction('takes').objectStore('takes').openCursor()
+    cursor.onerror=ready
+    cursor.onsuccess=()=>{
+      const row=cursor.result
+      if(!row){ready();return}
+      if(Object.values(roles).flat().some(l=>l.id===row.key&&l.text===row.value.text))data.set(row.key,row.value)
+      row.continue()
+    }
+  }
+}catch{ready()}
+</script>
+</html>
