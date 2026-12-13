@@ -6,9 +6,9 @@ A third-person psychological horror game set at sunset on a fictionalized San Jo
 
 Open the game in a browser with WebGL 2. Headphones and a keyboard are recommended. Tap or press Enter to begin. Press V for reduced effects.
 
-- Walk with WASD, drag to look and press E to interact.
-- During the chase, steer with A and D, jump with Space and slide with C.
-- During cleanup, hold A or D as prompted for each stroke. On a touchscreen, hold the action button.
-- Press P to pause and M to mute. On touchscreens, play in landscape and follow the on-screen prompts.
+- Walk with WASD, hold Shift to run, press Space to jump and drag to look around. Press E to talk or sit.
+- During the chase, hold A or D to steer, press Space to jump and S or C to slide. The final leap starts automatically. Hold Space to climb.
+- In the bedroom, drag items to their outlines or hold W. Use A and D to choose a comforter. Tap Space to push.
+- Press P to pause, N to read the newspaper and M to mute. On touchscreens, use the stick and on-screen buttons.
 
-This repository contains the standalone playtest build. It includes [Three.js](THREE-LICENSE.txt).
+This repository contains the standalone playtest build. You can also download `index.html` and play offline. The game includes [Three.js](THREE-LICENSE.txt), embedded sound credits and temporary synthetic dialogue.
