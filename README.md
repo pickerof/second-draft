@@ -8,7 +8,9 @@ Open the game in a browser with WebGL 2. Headphones and a keyboard are recommend
 
 - Walk with WASD, hold Shift to run, press Space to jump and drag to look around. Press E to talk or sit.
 - During the chase, hold A or D to steer, press Space to jump and S or C to slide. The final leap starts automatically. Hold Space to climb.
-- In the bedroom, drag items to their outlines or hold W. Use A and D to choose a comforter. Tap Space to push.
+- In the bedroom, drag items to their outlines or hold W. Use A and D to choose a comforter. Tap Space to push and hold it when prompted to breathe.
 - Press P to pause, N to read the newspaper and M to mute. On touchscreens, use the stick and on-screen buttons.
 
-This repository contains the standalone playtest build. You can also download `index.html` and play offline. The game includes [Three.js](THREE-LICENSE.txt), embedded sound credits and temporary synthetic dialogue.
+This repository contains the standalone playtest build. You can also download `index.html` and play offline. The game includes [Three.js](THREE-LICENSE.txt), embedded sound credits and captioned dialogue.
+
+[Record your lines](https://pickerof.github.io/second-draft/record/) or download the [cast script](record/Cast-script.pdf) and [separate scripts by role](record/Actor-scripts.zip). The booth saves takes on your device. Send your ZIP to the director when you finish.
