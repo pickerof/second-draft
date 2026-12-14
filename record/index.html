@@ -64,7 +64,7 @@ article{margin:14px 0}.script-top{font-size:13px}section{margin:16px 0;padding:1
 </style>
 <main>
 <header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-width="3"><path d="M2 14v4m5-9v14m5-20v26m5-17v8m5-14v20m5-15v10"/></svg><h1>Swayam’s Incident</h1></div><small>Voice booth</small></header>
-<nav><label><span class="label">Role</span><select id="role" aria-label="Role"></select></label><span id="count"></span></nav>
+<nav><label><span class="label">Role</span><select id="role" aria-label="Role"></select></label><strong id="assignment" hidden></strong><span id="count"></span></nav>
 <div id="track" aria-hidden="true"></div>
 <article>
 <div class="script-top"><span id="scene"></span><span id="window"></span></div>
@@ -89,15 +89,36 @@ const roles={"Pranay":[{"id":"pranay-01","scene":"On the quad","text":"Swayam.",
 const endpoint="https://incident-cast-inbox-7p4h.gevikfonn.chatgpt.site"
 </script>
 <script>
+;(()=>{
 const el=id=>document.getElementById(id),player=el('audio'),role=el('role'),select=el('line'),rec=el('rec')
 const data=new Map()
 let i=0,busy=false,db,session,url
 const lines=()=>roles[role.value],current=()=>lines()[i]
 const status=text=>el('info').textContent=text
-for(const name in roles)role.add(new Option(name,name))
-role.value=Object.keys(roles).find(k=>k.toLowerCase()===location.hash.slice(1).toLowerCase())||'Pranay'
+// The invitation stays in the fragment and in memory. Never save it with a take.
+const fragment=location.hash.slice(1),[requested,invite]=fragment.split('.',2)
+const invited=invite!==undefined
+const privateRole=name=>name==='Mira'||name==='Cindy'
+const selected=Object.keys(roles).find(k=>k.toLowerCase()===requested.toLowerCase())
+if(invited&&(!privateRole(selected)||!/^(mira|cindy)\.[a-f0-9]{40}$/.test(fragment))){
+  document.querySelector('main').textContent='This recording link is incomplete. Ask your director for the full private link.'
+  return
+}
+for(const name in roles)if(!invited||selected===name)role.add(new Option(name,name))
+role.value=selected||'Pranay'
+const locked=()=>privateRole(role.value)&&!invited
+if(invited){
+  role.parentElement.hidden=true
+  document.querySelector('.links').hidden=true
+  el('assignment').textContent='Recording as '+selected
+  el('assignment').hidden=false
+}
+window.addEventListener('hashchange',()=>{
+  if(invited||location.hash.includes('.'))location.reload()
+})
 const auto=el('auto'),send=el('send'),canvas=el('meter'),pen=canvas.getContext('2d')
 let connected=false,checking=false,storageError=false,uploading=false
+let rejected=false
 let takeJustRecorded=false
 const panel=document.querySelector('section')
 const autoKey=()=> 'incident-send-new-'+role.value
@@ -143,6 +164,10 @@ function delivery(){
     unsent?'Send '+unsent+' saved '+(unsent===1?'take':'takes')+' for '+role.value+' to the director’s private inbox.':
     auto.checked?'Each new take goes to the director after you tap Stop. You can record again.':'Review your takes here, then send them together.'
   if(!connected&&!checking&&unsent)detail.textContent='Your takes are here. Share your ZIP with the director or reconnect to send privately.'
+  if(locked()||rejected){
+    title.textContent=rejected?'Invalid private link':'Private link required'
+    detail.textContent='Open the private link from your director to send '+role.value+' takes. You can still record and download a ZIP here.'
+  }
   const backup=document.querySelector('footer')
   if(!checking){
     const host=!connected&&unsent?panel:document.querySelector('main')
@@ -155,11 +180,11 @@ function delivery(){
     if(n&&!sent)title.textContent='Temporary take · Not saved'
     detail.textContent+=' Browser storage unavailable. Keep this tab open until you have a backup.'
   }
-  send.hidden=checking||all||(!unsent&&connected)||!!queued
+  send.hidden=locked()||rejected||checking||all||(!unsent&&connected)||!!queued
   send.classList.toggle('retry',!connected)
   send.textContent=!connected?'Reconnect to inbox':failed?'Retry unsent takes':'Send '+unsent+' saved '+(unsent===1?'take':'takes')+' privately'
   send.disabled=busy
-  el('autoRow').hidden=!connected
+  el('autoRow').hidden=locked()||!connected
   auto.disabled=busy
 }
 function buttons(){
@@ -169,7 +194,7 @@ function buttons(){
   el('export').disabled=el('share').disabled=busy||!lines().some(x=>data.has(x.id))
   rec.disabled=(busy&&!session)||(checking&&!session)
   rec.classList.toggle('live',!!session)
-  rec.textContent=session?'Stop':checking?'Connecting…':connected&&auto.checked?(data.has(current().id)?'Redo & send':'Record & send'):data.has(current().id)?'Record again':'Record'
+  rec.textContent=session?'Stop':checking?'Connecting…':connected&&!locked()&&auto.checked?(data.has(current().id)?'Redo & send':'Record & send'):data.has(current().id)?'Record again':'Record'
   delivery()
 }
 function show(){
@@ -191,7 +216,7 @@ function show(){
   status(take?(take.peak<.015?'Very quiet. Check your microphone.':take.length>l.seconds+.8?'Long take. Check the timing on playback.':'Listen back or move to the next line.'):'Read the large line. Leave a short pause at each end.')
   buttons()
 }
-role.onchange=()=>{takeJustRecorded=false;loadPreference();i=0;location.hash=role.value.toLowerCase();show()}
+if(!invited)role.onchange=()=>{takeJustRecorded=false;loadPreference();i=0;location.hash=role.value.toLowerCase();show()}
 el('prev').onclick=()=>{i--;show()}
 el('next').onclick=()=>{i++;show()}
 select.onchange=()=>{i=Number(select.value);show()}
@@ -224,9 +249,11 @@ async function connect(){
   checking=true;buttons()
   try{
     // Check availability without reading or transmitting any saved audio.
-    const r=await post('/ticket',JSON.stringify({line:'pranay-01',id:uid(),hash:'0'.repeat(64)}),6500)
-    connected=typeof r.ticket==='string'
-  }catch{connected=false}
+    const r=await post('/ticket',JSON.stringify({line:invited?current().id:'pranay-01',id:uid(),hash:'0'.repeat(64),invite}),10000)
+    connected=typeof r.ticket==='string'&&(!invited||!!r.actor)
+    if(invited&&connected)el('assignment').textContent=r.actor+' as '+selected
+    rejected=false
+  }catch(e){connected=false;rejected=invited&&e.status===403}
   checking=false;buttons()
   if(connected)flush()
 }
@@ -238,7 +265,7 @@ function enqueue(line,take){
 }
 async function upload(line,take){
   const hash=hex(await crypto.subtle.digest('SHA-256',await take.wav.arrayBuffer()))
-  const {ticket}=await post('/ticket',JSON.stringify({id:take.id,line,hash}))
+  const {ticket}=await post('/ticket',JSON.stringify({id:take.id,line,hash,invite}))
   const form=new FormData()
   form.set('ticket',ticket)
   form.set('take',take.wav,line+'.wav')
@@ -250,7 +277,7 @@ async function flush(){
   uploading=true
   try{
     for(;;){
-      const job=[...data].find(([,t])=>awaiting(t))
+      const job=[...data].find(([line,t])=>awaiting(t)&&(invited?line.startsWith(selected.toLowerCase()+'-'):!/^(cindy|mira)-/.test(line)))
       if(!job)return
       const [line,take]=job
       for(let attempt=0;attempt<3;attempt++){
@@ -275,6 +302,7 @@ async function flush(){
   }finally{uploading=false}
 }
 send.onclick=()=>{
+  if(locked()||rejected)return
   if(!connected)return connect()
   for(const line of lines()){
     const t=data.get(line.id)
@@ -319,7 +347,7 @@ rec.onclick=async()=>{
   if(session){stop();return}
   if(busy)return
   player.pause()
-  const shouldSend=connected&&auto.checked
+  const shouldSend=connected&&!locked()&&auto.checked
   busy=true;buttons()
   let stream,ctx
   try{
@@ -436,11 +464,13 @@ try{
     cursor.onsuccess=()=>{
       const row=cursor.result
       if(!row){ready();return}
-      if(Object.values(roles).flat().some(l=>l.id===row.key&&l.text===row.value.text))data.set(row.key,row.value)
+      const available=invited?lines():Object.values(roles).flat()
+      if(available.some(l=>l.id===row.key&&l.text===row.value.text))data.set(row.key,row.value)
       row.continue()
     }
   }
 }catch{ready()}
 
+})()
 </script>
 </html>
