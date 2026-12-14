@@ -8,81 +8,114 @@
 <title>Swayam’s Incident · Recording booth</title>
 <style>
 *{box-sizing:border-box}
-[hidden]{display:none!important}
+[hidden],:empty:is(p,#receipt){display:none!important}
 html{background:#101a27;color:#f8f2e8;color-scheme:dark;font:16px/1.45 system-ui,sans-serif}
-body{margin:0;background:radial-gradient(ellipse at 88% 0,#24364e,transparent 65%);min-height:100vh}
-main{width:min(740px,100% - 32px);margin:auto;padding:clamp(20px,4vh,46px) 0 calc(32px + env(safe-area-inset-bottom))}
-header,nav,footer,.row,.deck,.sendbar,.script-top,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
-h1{font:italic 500 clamp(24px,4.7vw,34px)/1.2 Georgia;margin:0;letter-spacing:-.04em}
-.brand{gap:10px}.brand svg{width:30px;color:#ffce86}
-small,.label,.script-top{font:600 14px/1.4 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase}
+body{margin:0;background:radial-gradient(ellipse at 55% 0,#20334a,transparent 70%);min-height:100vh}
+main{width:min(632px,100% - 32px);margin:auto;padding:clamp(22px,7vh,80px) 0 calc(28px + env(safe-area-inset-bottom))}
+header,nav,.row,.actions,.script-top,.brand,#track,footer,.tools,.links{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font:italic 500 clamp(23px,5vw,32px)/1.2 Georgia;margin:0;letter-spacing:-.035em}
+.brand{gap:9px}.brand svg{width:27px;color:#ffce86}
+header{border-bottom:1px solid #ffffff24;padding-bottom:20px}
+small,.script-top{font:600 13px/1.4 ui-monospace,"SFMono-Regular",Menlo,monospace;letter-spacing:.07em;text-transform:uppercase}
 small,a{color:#ffcf87}a{text-underline-offset:4px}
-button,select{font:600 16px system-ui;cursor:pointer;color:inherit;border:1px solid #53667e;background:#20314a;border-radius:11px;min-height:48px;padding:10px 16px;touch-action:manipulation}
+button,select,summary{-webkit-tap-highlight-color:transparent;font:600 16px system-ui;cursor:pointer;color:inherit;touch-action:manipulation}
+button,select{border:1px solid #53667e;background:#20314a;border-radius:12px;min-height:46px;padding:10px 16px}
 button:hover:enabled,select:hover{filter:brightness(1.13)}button:disabled,select:disabled{opacity:.48;cursor:default}
-:focus-visible{outline:3px solid #95dfef;outline-offset:3px}
-select{appearance:none;min-width:0;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ffcf87' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-position:right 14px center;background-repeat:no-repeat}
-nav{margin:24px 0 12px}nav label,.option{display:flex;align-items:center;gap:10px}
-#count{font-size:15px;color:#e1ebf6}
-#track{display:flex;gap:5px}
-#track i{flex:1;background:#3a4a60;height:5px;border-radius:5px}
-#track .local{background:#ffce86}#track .sent{background:#85e0c8}
-article{margin:18px 0;background:#fff4dd;color:#182434;border-radius:16px;padding:clamp(18px,4vw,32px);box-shadow:0 15px 45px #03091433}
-.script-top{color:#7d4822;flex-wrap:wrap;gap:6px}
-#cue{color:#56616f;margin:18px 0 0;font-size:16px}
-blockquote{font:500 clamp(31px,5vw,49px)/1.13 Georgia;letter-spacing:-.028em;margin:20px 0;text-wrap:balance}
-#note{margin:0;color:#39485e}
-#rec{background:#ff806a;border-color:transparent;color:#21100f;min-width:175px;min-height:54px}
-#rec.live{background:#ffce86}#rec::before{content:"";display:inline-block;width:13px;height:13px;background:currentColor;border-radius:50%;margin-right:8px}
+:focus-visible{outline:3px solid #5dbce6;outline-offset:3px}
+select{appearance:none;min-width:0;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ffcf87' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-position:right 12px center;background-repeat:no-repeat}
+nav{margin:22px 0 16px;flex-wrap:wrap}
+#assignment{font-size:19px;font-weight:600}
+#track{gap:7px}
+#track button{position:relative;padding:0;border-radius:50%;width:42px;min-height:42px;background:transparent;color:#c1cfe0}
+#track button.local,#track button.sent{color:#98ead2;border-color:#76cbb4}
+#track button[aria-current]{background:#ffcf87;border-color:transparent;color:#182434}
+#track button:is(.local,.sent):after{content:'✓';position:absolute;right:-4px;top:-4px;background:#9fe5cf;color:#102830;border-radius:50%;font:bold 12px/16px system-ui;width:16px;box-shadow:0 0 0 2px #1d3045}
+.booth{border-radius:20px;background:#22354a;box-shadow:0 16px 40px #03091430;overflow:hidden}
+article{background:#fff4dd;color:#182434;padding:clamp(20px,5vw,36px)}
+.script-top{color:#804723;flex-wrap:wrap}
+#window{display:flex;align-items:center;gap:7px;letter-spacing:0;text-transform:none;font-size:14px}
+#window:before{content:'';width:12px;height:12px;border:1.5px solid;border-radius:50%;background:linear-gradient(currentColor,currentColor) 50% 25%/1px 5px no-repeat,linear-gradient(currentColor,currentColor) 72% 55%/4px 1px no-repeat}
+blockquote{font:500 clamp(30px,6.8vw,46px)/1.15 Georgia;letter-spacing:-.028em;margin:24px 0;text-wrap:balance}
+summary{width:fit-content;font-size:15px;line-height:2;color:#b9cbde}
+article summary{color:#684229}
+#cue,#note{margin:6px 0;color:#39485e}
+.row{padding:18px 20px;gap:16px}
+#rec{background:#ff806a;border:none;color:#21100f;min-width:132px;min-height:50px}
+#rec.live{background:#ffce86}#rec::before{content:"";display:inline-block;width:13px;height:13px;background:currentColor;border-radius:50%;margin-right:9px}
 #rec.live::before{border-radius:2px}
-#meter{display:block;width:100%;min-width:32px;height:38px;flex:1}
-#timer{font:16px ui-monospace,monospace;font-variant-numeric:tabular-nums}
-#info{min-height:23px;margin:10px 0 16px;color:#d1deee;font-size:15px}
-audio{height:44px;width:100%;margin:12px 0 0}
-#line{flex:1;min-width:0;text-overflow:ellipsis;white-space:nowrap}
+#meter{display:block;width:100%;height:40px}
+.wave{position:relative;min-width:0;flex:1}
+#seek{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.wave:focus-within{outline:2px solid #95dfef;border-radius:4px}
+#play{display:grid;place-items:center;background:#fff4dd;color:#182434;border:0;border-radius:50%;min-height:40px;width:40px;padding:0}
+#play:before{content:'';border-left:13px solid;border-block:8px solid transparent;margin-left:3px}
+#play.playing:before{height:15px;width:5px;margin:0;border:0;border-inline:4px solid}
+#rec.redo{color:#ffad9f;background:transparent;border:1px solid #ad726d}
+#rec.redo:before{width:10px;height:10px}
+audio{display:none}
+#timer{font:15px ui-monospace,"SFMono-Regular",Menlo,monospace;font-variant-numeric:tabular-nums}
+#info,#delivery,#warning{margin:10px 0;color:#ffcda3;font-size:15px}
+#delivery.ok{color:#95e2c6}
+.actions{margin-top:16px;gap:10px}
+.actions button{flex:1}
 #next{background:#ffcf87;color:#192334;border-color:transparent}
-section{background:#182939;border:1px solid #3c5368;border-radius:15px;padding:18px;margin:20px 0}
-.sendbar{flex-wrap:wrap;gap:8px}
-#delivery{margin:0;font-size:17px;color:#ffcf87;font-weight:650}
-#delivery.ok{color:#89e3ca}
-#send{background:#91e2c9;color:#102830;border:0;width:100%;margin-top:14px}
-#detail,.help{color:#c1cfe0;font-size:15px;margin:6px 0 0}
-.option{margin-top:14px;border-top:1px solid #354c60;padding-top:14px;cursor:pointer;font-size:15px}
-input{margin:0;accent-color:#8de2c8;width:21px;height:21px;flex:none}
-footer{flex-wrap:wrap;justify-content:flex-start;gap:14px;margin-top:18px}
-footer button{background:none}
-section footer{gap:8px;margin-top:12px}
-section footer button{flex:1;white-space:nowrap;padding:10px 7px}
-section footer #share,section footer #share[hidden]+button{background:#ffcf87;color:#192334;border:none}
-#send.retry{color:#bcd6eb;background:none;text-decoration:underline;text-underline-offset:4px;padding:0;min-height:38px;margin-top:6px;text-align:left}
-.links{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;font-size:15px}
-@media(max-width:530px){header small{font-size:13px;letter-spacing:0}header{gap:6px}.brand{gap:6px}.brand svg{width:23px}
-nav{margin-top:18px}nav label{gap:6px}nav .label{display:none}button,select{padding-left:12px}button{padding-right:12px}#rec{min-width:0}
-.deck{flex-wrap:wrap;gap:9px}#line{order:-1;flex-basis:100%}.deck button{flex:1}#count{font-size:14px}
-article{margin:14px 0}.script-top{font-size:13px}section{margin:16px 0;padding:14px}
-.row{gap:9px}.links{font-size:14px}blockquote{margin:16px 0}}
-@media(max-width:359px){header small{display:none}main{width:calc(100% - 24px)}}
+#send{background:#96e3cc;color:#102830;border-color:transparent}
+#prev{flex:0 1 auto}
+footer{margin-top:12px;align-items:baseline;color:#bccbdb;font-size:15px}
+footer details{flex:1}
+footer a{white-space:nowrap}
+.tools,.links{justify-content:flex-start;flex-wrap:wrap;margin:12px 0;gap:10px}
+.tools button{font-size:15px;background:transparent}
+.option{display:flex;align-items:center;gap:10px;cursor:pointer;margin:12px 0}
+input{margin:0;accent-color:#8de2c8;width:20px;height:20px}
+#receipt{display:block;font:14px ui-monospace,"SFMono-Regular",Menlo,monospace}
+@media(max-width:540px){
+main{padding-top:24px}header{gap:6px;padding-bottom:15px}.brand{gap:6px}.brand svg{width:22px}
+small{font-size:12px;letter-spacing:.03em}nav{margin:16px 0;gap:8px}
+#assignment{font-size:16px}#track{gap:5px}#track button{width:38px;min-height:38px}
+.row{gap:10px;padding:14px}#rec{min-width:104px}#timer{font-size:14px}#rec.redo{min-width:0}#rec.redo:before{display:none}
+button,select{padding-left:12px}button{padding-right:12px}.script-top{font-size:12px}
+.actions{gap:8px;flex-wrap:wrap}.actions button{padding:10px 8px;white-space:nowrap}
+}
+@media(max-width:370px){main{width:calc(100% - 24px)}.brand svg{display:none}#track button{width:36px;min-height:36px}}
 </style>
 <main>
 <header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-width="3"><path d="M2 14v4m5-9v14m5-20v26m5-17v8m5-14v20m5-15v10"/></svg><h1>Swayam’s Incident</h1></div><small>Voice booth</small></header>
-<nav><label><span class="label">Role</span><select id="role" aria-label="Role"></select></label><strong id="assignment" hidden></strong><span id="count"></span></nav>
-<div id="track" aria-hidden="true"></div>
+<nav aria-label="Script">
+<label><select id="role" aria-label="Role"></select></label><strong id="assignment" hidden></strong>
+<div id="track" role="group" aria-label="Choose line"></div>
+<select id="line" aria-label="Choose line"></select>
+</nav>
+<div class="booth">
 <article>
 <div class="script-top"><span id="scene"></span><span id="window"></span></div>
-<p id="cue"></p><blockquote id="text"></blockquote><p id="note"></p>
+<blockquote id="text" aria-live="polite"></blockquote>
+<details><summary>Direction</summary><p id="note"></p><p id="cue"></p></details>
 </article>
-<div class="row"><button id="rec" disabled>Record</button><canvas id="meter" width="640" height="76" aria-label="Microphone level"></canvas><span id="timer">0.0 s</span></div>
-<audio controls hidden id="audio" preload="metadata"></audio>
-<p id="info" role="status">Loading saved takes…</p>
-<div class="deck"><button id="prev">Previous</button><select id="line" aria-label="Choose line"></select><button id="next">Next line</button></div>
-<section aria-label="Private delivery">
-<div class="sendbar"><p id="delivery" role="status">Checking delivery…</p><span id="receipt"></span></div>
-<p id="detail"></p>
-<button id="send" hidden>Send saved takes</button>
-<label class="option" hidden id="autoRow"><input type="checkbox" id="auto" checked>Send new takes privately when I stop recording</label>
-</section>
-<footer><button id="share" hidden>Share ZIP</button><button id="export">Download ZIP</button></footer>
-<p class="help">Keep a backup before clearing browser data or closing a private tab.</p>
+<div class="row">
+<button id="rec" disabled>Record</button>
+<button id="play" hidden aria-label="Play take"></button>
+<div class="wave"><canvas id="meter" width="640" height="76" aria-label="Audio waveform"></canvas><input id="seek" hidden type="range" min="0" max="1" step=".001" aria-label="Playback position" value="0"></div>
+<span id="timer">0.0 s</span>
+<audio hidden id="audio" preload="metadata" aria-label="Review take"></audio>
+</div>
+</div>
+<p id="info" role="status"></p>
+<div class="actions">
+<button id="prev">Previous</button>
+<button id="next">Next line</button>
+<button id="send" hidden>Submit</button>
+</div>
+<p id="delivery" role="status"></p>
+<p id="warning" role="alert"></p>
+<footer>
+<details id="options"><summary>Options</summary>
+<label class="option" hidden id="autoRow"><input type="checkbox" id="auto">Send each take on stop</label>
+<div class="tools"><button id="share" hidden>Share ZIP</button><button id="export">Download ZIP</button></div>
+<span id="receipt"></span>
 <div class="links"><a href="Cast-script.pdf" target="_blank" rel="noopener">Cast script (PDF)</a><a href="Actor-scripts.zip">Scripts by role (ZIP)</a></div>
+</details>
+</footer>
 </main>
 <script>
 const roles={"Pranay":[{"id":"pranay-01","scene":"On the quad","text":"Swayam.","cue":"","note":"Get his attention gently. You saw what happened in class.","seconds":3.3},{"id":"pranay-02","scene":"On the quad","text":"Dude, I…","cue":"Pranay — Swayam.","note":"Start to say something, then lose the words.","seconds":3.3},{"id":"pranay-03","scene":"On the quad","text":"I saw what happened in there.","cue":"Pranay — Dude, I…","note":"Let him know you were there.","seconds":3.78},{"id":"pranay-04","scene":"On the quad","text":"I saw what the professor did to you.","cue":"Pranay — I saw what happened in there.","note":"Lower your voice. Make sure he knows you believe him.","seconds":4.22},{"id":"pranay-05","scene":"On the quad","text":"Yeah. Come on, there’s a bench right over there.","cue":"Swayam — I need to sit down.","note":"Give him something practical to do. Point toward the bench.","seconds":4.97},{"id":"pranay-06","scene":"Back at the bench","text":"I know, man.","cue":"","note":"Sit close. Answer his silence.","seconds":2.39},{"id":"pranay-07","scene":"Back at the bench","text":"I saw what the professor did.","cue":"Pranay — I know, man.","note":"Say it slowly. He needs to hear it again.","seconds":3.64},{"id":"pranay-08","scene":"Back at the bench","text":"It’s not gonna be okay.","cue":"Pranay — I saw what the professor did.","note":"Be honest. Let the silence after the line do the work.","seconds":3.37},{"id":"pranay-09","scene":"Back at the bench","text":"Just appreciate it.","cue":"Pranay — It’s not gonna be okay.","note":"A quiet last thought between friends. Let it land.","seconds":2.95}],"Swayam":[{"id":"swayam-01","scene":"Hallway","text":"Okay. Gotta put this away.","cue":"","note":"Fold the paper as you say this to yourself. Class is starting.","seconds":2.04},{"id":"swayam-02","scene":"Outside class","text":"Oh. Thanks.","cue":"Mira — Hey, Swayam. You dropped your paper.","note":"Distracted. You barely register her.","seconds":3.3},{"id":"swayam-03","scene":"Outside class","text":"It’s… it’s satire, Mira.","cue":"Mira — Why are you asking people for free fetuses?","note":"You’re trying to laugh it off.","seconds":3.46},{"id":"swayam-04","scene":"Outside class","text":"It’s not that deep. Thanks for bringing it back.","cue":"Swayam — It’s… it’s satire, Mira.","note":"Brush it off and try to leave.","seconds":4.97},{"id":"swayam-05","scene":"Outside class","text":"I don’t want to talk about it.","cue":"Mira — Hey. Are you okay? You’re shaking.","note":"End the conversation quietly.","seconds":3.84},{"id":"swayam-06","scene":"On the quad","text":"I need to sit down.","cue":"Pranay — I saw what the professor did to you.","note":"You’re struggling to stay upright.","seconds":3.3},{"id":"swayam-07","scene":"By the bench","text":"Cindy?","cue":"","note":"You spot the red scarf.","seconds":1.8},{"id":"swayam-08","scene":"By the bench","text":"I’m gonna do this.","cue":"Swayam — Cindy?","note":"Make up your mind, under your breath.","seconds":2.55},{"id":"swayam-09","scene":"By the bench","text":"Cindy, I need to consume you to make a baby.","cue":"Cindy — It’s… concerning.","note":"Say it directly, as if the decision is already made.","seconds":3.38},{"id":"swayam-10","scene":"Rooftop","text":"Sorry. I have to do this.","cue":"","note":"You’ve caught up. Take a breath, then speak quietly.","seconds":2.49},{"id":"swayam-11","scene":"Driveway","text":"I have to give birth. Right now.","cue":"","note":"You just landed. The urgency hits on the second sentence.","seconds":2.63},{"id":"swayam-12","scene":"Driveway","text":"Before what the professor did to me gets to my baby.","cue":"Swayam — I have to give birth. Right now.","note":"Try to get it all out in one breath.","seconds":4.08},{"id":"swayam-13","scene":"Bedroom","text":"Oh, fuck.","cue":"","note":"It sinks in. Almost no voice.","seconds":1.83},{"id":"swayam-14","scene":"Bedroom","text":"Cindy died for what?","cue":"Swayam — Oh, fuck.","note":"Say her name for the first time since the rooftop.","seconds":3.31},{"id":"swayam-15","scene":"Bedroom","text":"What have I accomplished?","cue":"Swayam — Cindy died for what?","note":"The question is for yourself.","seconds":3.12},{"id":"swayam-16","scene":"Bedroom","text":"My life is over.","cue":"Swayam — What have I accomplished?","note":"You’re too exhausted to raise your voice.","seconds":3.38}],"Mira":[{"id":"mira-01","scene":"Outside class","text":"Hey, Swayam. You dropped your paper.","cue":"","note":"Call out from a few steps away.","seconds":4.22},{"id":"mira-02","scene":"Outside class","text":"Wait. You wrote this?","cue":"Swayam — Oh. Thanks.","note":"You recognize the byline.","seconds":3.3},{"id":"mira-03","scene":"Outside class","text":"Why are you asking people for free fetuses?","cue":"Mira — Wait. You wrote this?","note":"Read the ad back to him in disbelief.","seconds":4.66},{"id":"mira-04","scene":"Outside class","text":"Hey. Are you okay? You’re shaking.","cue":"Swayam — It’s not that deep. Thanks for bringing it back.","note":"You see his hands shaking. Let your voice soften.","seconds":4.09}],"Cindy":[{"id":"cindy-01","scene":"By the bench","text":"Swayam, I read what you wrote in the newspaper.","cue":"Swayam — I’m gonna do this.","note":"Recognize a classmate. Start tentatively, then tell him you’ve read it.","seconds":3.6},{"id":"cindy-02","scene":"By the bench","text":"It’s… concerning.","cue":"Cindy — Swayam, I read what you wrote in the newspaper.","note":"Pick the kindest word you can find.","seconds":2.6},{"id":"cindy-03","scene":"By the bench","text":"Bro, what?","cue":"Swayam — Cindy, I need to consume you to make a baby.","note":"One quick beat of disbelief as he grabs your arms.","seconds":1.3},{"id":"cindy-04","scene":"By the bench","text":"Ew! Get away from me!","cue":"Cindy — Bro, what?","note":"Push him away. Put the emphasis on “away.”","seconds":2.19}],"Students":[{"id":"students-01","scene":"Philosophy class","text":"Did you finish the reading?","cue":"","note":"Talk to the person beside you at a normal volume.","seconds":2.01},{"id":"students-02","scene":"Philosophy class","text":"Wait, we had a reading?","cue":"Students — Did you finish the reading?","note":"Talk to the person beside you at a normal volume.","seconds":1.99},{"id":"students-03","scene":"Philosophy class","text":"Is somebody sitting here?","cue":"","note":"Talk to the person beside you at a normal volume.","seconds":2.05},{"id":"students-04","scene":"Philosophy class","text":"No, go ahead.","cue":"Students — Is somebody sitting here?","note":"Talk to the person beside you at a normal volume.","seconds":1.38},{"id":"students-05","scene":"Campus","text":"I thought the library was open late.","cue":"","note":"Talk to the person beside you at a normal volume.","seconds":2.42},{"id":"students-06","scene":"Campus","text":"Only during finals.","cue":"Students — I thought the library was open late.","note":"Talk to the person beside you at a normal volume.","seconds":2.04},{"id":"students-07","scene":"Campus","text":"You still going to the game tonight?","cue":"","note":"Talk to the person beside you at a normal volume.","seconds":2.4},{"id":"students-08","scene":"Campus","text":"Yeah, I’ll meet you there.","cue":"Students — You still going to the game tonight?","note":"Talk to the person beside you at a normal volume.","seconds":2.01},{"id":"students-09","scene":"Campus","text":"Hold up. I left my bag upstairs.","cue":"","note":"Talk to the person beside you at a normal volume.","seconds":2.55},{"id":"students-10","scene":"Campus","text":"All right, I’ll wait here.","cue":"Students — Hold up. I left my bag upstairs.","note":"Talk to the person beside you at a normal volume.","seconds":2.09}]}
@@ -117,7 +150,7 @@ const locked=()=>privateRole(role.value)&&!singleRole
 if(singleRole){
   role.parentElement.hidden=true
   document.querySelector('.links').hidden=true
-  el('assignment').textContent='Recording as '+selected
+  el('assignment').textContent=selected
   el('assignment').hidden=false
 }
 if(rehearsal){
@@ -125,10 +158,9 @@ if(rehearsal){
   const swap=document.createElement('a')
   swap.href='?test='+other.toLowerCase()
   swap.textContent='Try '+other
-  document.querySelector('header small').textContent='Test booth'
-  el('assignment').textContent='Test · '+selected
-  document.querySelector('.help').replaceChildren('Practice takes stay in this tab until you reload or switch roles. ',swap)
-  el('autoRow').lastChild.textContent=' Simulate sending when I stop recording'
+  document.querySelector('header small').textContent='Practice'
+  document.querySelector('footer').append(swap)
+  el('autoRow').lastChild.textContent=' Simulate sending on stop'
 }
 window.addEventListener('hashchange',()=>{
   if(invited||location.hash.includes('.'))location.reload()
@@ -136,78 +168,70 @@ window.addEventListener('hashchange',()=>{
 const auto=el('auto'),send=el('send'),canvas=el('meter'),pen=canvas.getContext('2d')
 let connected=false,checking=false,storageError=false,uploading=false
 let rejected=false
-let takeJustRecorded=false
-const panel=document.querySelector('section')
+const track=el('track')
 const autoKey=()=> 'incident-send-new-'+role.value
 function loadPreference(){
-  if(rehearsal){auto.checked=true;return}
-  try{auto.checked=localStorage.getItem(autoKey())!=='off'}catch{auto.checked=true}
+  auto.checked=!singleRole
+  if(!rehearsal)try{
+    const pref=localStorage.getItem(autoKey())
+    if(pref!==null)auto.checked=pref==='on'
+  }catch{}
 }
 loadPreference()
 const delivered=t=>t?.received===endpoint&&t.id
 const awaiting=t=>t?.pending===endpoint&&!delivered(t)
-function label(line,n){
-  const t=data.get(line.id)
-  return (n+1)+'. '+(delivered(t)?'Sent · ':t?'Saved · ':'')+line.text
+function choose(index){
+  i=index
+  show()
+}
+function navigation(){
+  const list=lines()
+  track.hidden=!singleRole
+  select.hidden=singleRole
+  el('prev').hidden=singleRole
+  if(singleRole){
+    track.replaceChildren(...list.map((line,j)=>{
+      const button=document.createElement('button')
+      button.textContent=j+1
+      button.onclick=()=>choose(j)
+      return button
+    }))
+  }else select.replaceChildren(...list.map((_,j)=>new Option('Line '+(j+1),j)))
 }
 function delivery(){
   const list=lines(),recorded=list.filter(l=>data.has(l.id))
   const n=recorded.length,sent=recorded.filter(l=>delivered(data.get(l.id))).length
   const queued=connected?recorded.filter(l=>awaiting(data.get(l.id))).length:0
   const unsent=n-sent-queued
-  // Existing recordings should be easy to send without scrolling past the script.
-  if(!busy&&!checking&&!queued){
-    const anchor=n&&!takeJustRecorded?el('track'):document.querySelector('.deck')
-    if(anchor.nextElementSibling!==panel)anchor.after(panel)
-  }
-  el('track').replaceChildren(...list.map((line,j)=>{
-    const t=data.get(line.id),node=document.createElement('i')
-    node.className=delivered(t)?'sent':t?'local':''
-    if(select.options[j])select.options[j].text=label(line,j)
-    return node
-  }))
-  el('count').textContent=n+' of '+list.length+' recorded'
+  list.forEach((line,j)=>{
+    const t=data.get(line.id),state=delivered(t)?'Sent':t?'Recorded':''
+    const label='Line '+(j+1)+(state?' · '+state:'')
+    if(singleRole){
+      const button=track.children[j]
+      button.className=delivered(t)?'sent':t?'local':''
+      button.setAttribute('aria-label',label)
+      if(j===i)button.setAttribute('aria-current','step')
+      else button.removeAttribute('aria-current')
+      button.disabled=busy
+    }else select.options[j].text=label
+  })
   const take=data.get(current().id)
   el('receipt').textContent=delivered(take)?(rehearsal?'Test receipt ':'Receipt ')+take.id.slice(0,8):''
-  const all=sent===list.length
-  const title=el('delivery'),detail=el('detail')
+  const title=el('delivery'),all=sent===list.length
+  const failure=recorded.find(l=>data.get(l.id).problem)
   title.classList.toggle('ok',all)
-  title.textContent=all?'All '+sent+' lines received':queued?'Sending to director…':sent?sent+' of '+list.length+' received':
-    n?'Saved here · Not sent':checking?'Checking delivery…':connected?'Private delivery':'Record on this device'
-  const failed=recorded.find(l=>data.get(l.id).problem)
-  detail.textContent=all?'Your director has every line. You can still redo a take.':
-    queued?(sent+' received · '+queued+' sending. Keep this tab open.') :
-    failed?data.get(failed.id).problem:
-    !connected&&!checking?'The inbox is unavailable. Try again or share a ZIP with your director.':
-    unsent?'Send '+unsent+' saved '+(unsent===1?'take':'takes')+' for '+role.value+' to the director’s private inbox.':
-    auto.checked?'Each new take goes to the director after you tap Stop. You can record again.':'Review your takes here, then send them together.'
-  if(!connected&&!checking&&unsent)detail.textContent='Your takes are here. Share your ZIP with the director or reconnect to send privately.'
-  if(locked()||rejected){
-    title.textContent=rejected?'Invalid private link':'Private link required'
-    detail.textContent='Open the private link from your director to send '+role.value+' takes. You can still record and download a ZIP here.'
-  }
-  const backup=document.querySelector('footer')
-  if(!checking){
-    const host=!connected&&unsent?panel:document.querySelector('main')
-    if(backup.parentElement!==host){
-      if(host===panel)panel.insertBefore(backup,send)
-      else host.insertBefore(backup,document.querySelector('.help'))
-    }
-  }
-  if(rehearsal){
-    title.textContent=queued?'Simulating delivery…':sent?sent+' of '+list.length+' test takes received':'Test mode · No uploads'
-    detail.textContent='Sending is simulated. Your audio stays in this tab.'
-  }else if(storageError||!db){
-    if(n&&!sent)title.textContent='Temporary take · Not saved'
-    detail.textContent+=' Browser storage unavailable. Keep this tab open until you have a backup.'
-  }
-  send.hidden=locked()||rejected||checking||all||(!unsent&&connected)||!!queued
-  send.classList.toggle('retry',!connected)
-  send.textContent=!connected?'Reconnect to inbox':failed?'Retry unsent takes':'Send '+unsent+' saved '+(unsent===1?'take':'takes')+' privately'
-  if(rehearsal)send.textContent='Simulate sending '+unsent+' saved '+(unsent===1?'take':'takes')
-  send.disabled=busy
+  title.textContent=locked()?'Private link required':rejected?'Invalid private link':
+    queued?'':all?(rehearsal?'Test complete · Nothing uploaded':'All takes received'):
+    failure?data.get(failure.id).problem:!connected&&!checking&&n?'Inbox offline. ZIP available in Options.':
+    sent&&!unsent?(rehearsal?'Test complete · Nothing uploaded':'Take received'):''
+  el('warning').textContent=!rehearsal&&n>sent&&(storageError||!db)?'Temporary recording. Save a ZIP before closing.':''
+  send.hidden=locked()||rejected||checking||all||(!unsent&&connected&&!queued)
+  send.textContent=!connected?'Reconnect':queued?(rehearsal?'Testing…':'Sending…'):failure?'Retry':
+    (rehearsal?'Test submit':n===list.length&&sent===0?'Submit all':unsent===1?'Submit take':'Submit takes')
+  send.disabled=busy||!!queued
   el('autoRow').hidden=locked()||!connected
   auto.disabled=busy
+  el('next').hidden=singleRole&&i===list.length-1
 }
 function buttons(){
   role.disabled=select.disabled=busy
@@ -216,32 +240,39 @@ function buttons(){
   el('export').disabled=el('share').disabled=busy||!lines().some(x=>data.has(x.id))
   rec.disabled=(busy&&!session)||(checking&&!session)
   rec.classList.toggle('live',!!session)
-  rec.textContent=session?'Stop':checking?'Connecting…':connected&&!locked()&&auto.checked?(data.has(current().id)?'Redo & send':'Record & send'):data.has(current().id)?'Record again':'Record'
+  const redo=data.has(current().id)
+  rec.textContent=session?'Stop':checking?'Connecting…':(redo?'Redo':'Record')+(connected&&!locked()&&auto.checked?' & send':'')
+  rec.classList.toggle('redo',redo&&!session)
+  player.hidden=el('play').hidden=el('seek').hidden=!redo||!!session
+  el('play').disabled=el('seek').disabled=busy
   delivery()
 }
 function show(){
   const l=current(),take=data.get(l.id)
   player.pause()
   if(url)URL.revokeObjectURL(url)
-  player.hidden=!take
   if(take)player.src=url=URL.createObjectURL(take.wav)
   else player.removeAttribute('src')
-  select.replaceChildren(...lines().map((x,k)=>new Option(label(x,k),k)))
   select.value=i
-  el('scene').textContent=l.scene+'  /  '+l.id.split('-').pop()
+  el('scene').textContent=l.scene
   el('window').textContent=l.seconds+' s'
   el('text').textContent='“'+l.text+'”'
   el('cue').hidden=!l.cue
-  el('cue').textContent='Cue   '+l.cue
+  el('cue').textContent='Cue · '+l.cue
   el('note').textContent=l.note
   el('timer').textContent=(take?.length||0).toFixed(1)+' s'
-  status(take?(take.peak<.015?'Very quiet. Check your microphone.':take.length>l.seconds+.8?'Long take. Check the timing on playback.':'Listen back or move to the next line.'):'Read the large line. Leave a short pause at each end.')
+  el('seek').value=0
+  peaks=null
+  draw()
+  if(take)loadWave(take)
+  status(take?.peak<.015?'Very quiet. Check your microphone.':take?.length>l.seconds+.8?'Long take. Check the timing.':'')
   buttons()
 }
-if(!singleRole)role.onchange=()=>{takeJustRecorded=false;loadPreference();i=0;location.hash=role.value.toLowerCase();show()}
-el('prev').onclick=()=>{i--;show()}
-el('next').onclick=()=>{i++;show()}
-select.onchange=()=>{i=Number(select.value);show()}
+navigation()
+if(!singleRole)role.onchange=()=>{loadPreference();location.hash=role.value.toLowerCase();navigation();choose(0)}
+el('prev').onclick=()=>choose(i-1)
+el('next').onclick=()=>choose(i+1)
+select.onchange=()=>choose(Number(select.value))
 auto.onchange=()=>{
   if(!rehearsal)try{localStorage.setItem(autoKey(),auto.checked?'on':'off')}catch{}
   buttons()
@@ -275,7 +306,7 @@ async function connect(){
     // Check availability without reading or transmitting any saved audio.
     const r=await post('/ticket',JSON.stringify({line:invited?current().id:'pranay-01',id:uid(),hash:'0'.repeat(64),invite}),10000)
     connected=typeof r.ticket==='string'&&(!invited||!!r.actor)
-    if(invited&&connected)el('assignment').textContent=r.actor+' as '+selected
+    if(invited&&connected)el('assignment').textContent=r.actor===selected?selected:r.actor+' as '+selected
     rejected=false
   }catch(e){connected=false;rejected=invited&&e.status===403}
   checking=false;buttons()
@@ -314,7 +345,7 @@ async function flush(){
         }catch(e){
           if(e.status===429){take.problem='Inbox limit reached. Share your ZIP with the director.';break}
           if(attempt===2||e.status===422){
-            take.problem='Delivery failed. Your take is still here. Retry or share your ZIP.'
+            take.problem='Delivery failed. Your take is still here.'
             break
           }
           await new Promise(resolve=>setTimeout(resolve,900*(attempt+1)))
@@ -336,11 +367,43 @@ send.onclick=()=>{
   delivery();flush()
 }
 window.addEventListener('online',()=>{if(!connected)connect();else flush()})
+let peaks=null
+async function loadWave(take){
+  // The recorder saves a 44-byte header followed by 16-bit mono samples.
+  const samples=new Int16Array(await take.wav.arrayBuffer(),44)
+  if(take!==data.get(current().id)||session)return
+  peaks=Array.from({length:64},(_,k)=>{
+    let max=0
+    for(let j=Math.floor(k*samples.length/64);j<(k+1)*samples.length/64;j++)max=Math.max(max,Math.abs(samples[j]))
+    return max/32768
+  })
+  draw()
+}
+const play=el('play'),seek=el('seek')
+play.onclick=async()=>{
+  if(!player.paused)return player.pause()
+  try{await player.play()}catch{status('Playback unavailable. Try again.')}
+}
+player.onplay=player.onpause=()=>{
+  play.classList.toggle('playing',!player.paused)
+  play.setAttribute('aria-label',player.paused?'Play take':'Pause take')
+}
+seek.oninput=()=>{
+  if(Number.isFinite(player.duration))player.currentTime=player.duration*Number(seek.value)
+}
+player.ontimeupdate=player.onended=()=>{
+  if(session||!peaks||!Number.isFinite(player.duration))return
+  const time=player.ended?0:player.currentTime
+  seek.value=time/player.duration
+  el('timer').textContent=(time||player.duration).toFixed(1)+' s'
+  draw()
+}
 function draw(levels){
   pen.clearRect(0,0,640,76)
-  pen.fillStyle=levels?'#95e2c6':'#597089'
+
   for(let j=0;j<64;j++){
-    let peak=0
+    pen.fillStyle=levels||j<Number(seek.value)*64?'#95e2c6':peaks?'#ccdae9':'#7892ab'
+    let peak=levels?0:peaks?.[j]||0
     if(levels)for(let k=0;k<16;k++)peak=Math.max(peak,Math.abs(levels[j*16+k]))
     const height=6+Math.min(68,Math.sqrt(peak)*110)
     pen.fillRect(j*10,38-height/2,6,height)
@@ -378,6 +441,7 @@ rec.onclick=async()=>{
   try{
     if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('unsupported')
     status('Waiting for microphone access…')
+    peaks=null
     ctx=new AudioContext()
     await ctx.resume()
     stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
@@ -397,7 +461,6 @@ rec.onclick=async()=>{
         const buffer=await ctx.decodeAudioData(await new Blob(chunks,{type:s.mimeType}).arrayBuffer())
         if(buffer.duration<.2)throw Error()
         const take=wav(buffer)
-        takeJustRecorded=true
         if(interrupted)error='Recording interrupted. Check your take before sending it.'
         if(shouldSend&&!interrupted)enqueue(current().id,take)
         else save(current().id,take)
@@ -409,7 +472,7 @@ rec.onclick=async()=>{
     }
     s.start();session=s;buttons()
     const start=performance.now()
-    status('Recording… Press Stop when finished.')
+    status('')
     function tick(){
       if(session!==s)return
       const seconds=(performance.now()-start)/1000
@@ -422,7 +485,7 @@ rec.onclick=async()=>{
     tick()
   }catch(e){
     stream?.getTracks().forEach(t=>t.stop());ctx?.close()
-    session=null;busy=false;buttons()
+    session=null;busy=false;show()
     status(e.message==='unsupported'?'Open this page in Chrome or Safari, or use the script with a voice memo app.':'Check your microphone and allow access, then try again.')
   }
 }
@@ -467,7 +530,7 @@ async function exportFiles(share){
       a.href=URL.createObjectURL(file);a.download=file.name;a.click()
       setTimeout(()=>URL.revokeObjectURL(a.href),30000)
     }
-    status(file.name+' includes '+list.length+' of '+lines().length+' lines.')
+    status('')
   }catch{status('Could not share. Download the ZIP and send it as a file.')}
   finally{busy=false;buttons()}
 }
