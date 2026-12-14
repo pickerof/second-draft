@@ -182,28 +182,28 @@ Direction   You’re too exhausted to raise your voice.
 MIRA   /   4 lines
 
 mira-01   ·   Outside class   ·   4.22 s
-Direction   Call out from a few steps away.
+Direction   Call his name over the hallway noise, then ease off.
 
 “Hey, Swayam. You dropped your paper.”
 
 
 mira-02   ·   Outside class   ·   3.3 s
 Cue   Swayam — Oh. Thanks.
-Direction   You recognize the byline.
+Direction   You just spotted his name. Stress “you.”
 
 “Wait. You wrote this?”
 
 
 mira-03   ·   Outside class   ·   4.66 s
 Cue   Mira — Wait. You wrote this?
-Direction   Read the ad back to him in disbelief.
+Direction   Lower your voice on “free fetuses” so nobody else hears.
 
 “Why are you asking people for free fetuses?”
 
 
 mira-04   ·   Outside class   ·   4.09 s
 Cue   Swayam — It’s not that deep. Thanks for bringing it back.
-Direction   You see his hands shaking. Let your voice soften.
+Direction   Go quiet. Give him a second to answer after “okay?”
 
 “Hey. Are you okay? You’re shaking.”
 
@@ -213,28 +213,28 @@ CINDY   /   4 lines
 
 cindy-01   ·   By the bench   ·   3.6 s
 Cue   Swayam — I’m gonna do this.
-Direction   Recognize a classmate. Start tentatively, then tell him you’ve read it.
+Direction   Keep it low, like you’re bringing up something awkward.
 
 “Swayam, I read what you wrote in the newspaper.”
 
 
 cindy-02   ·   By the bench   ·   2.6 s
 Cue   Cindy — Swayam, I read what you wrote in the newspaper.
-Direction   Pick the kindest word you can find.
+Direction   Hold “It’s” while you search for a polite word.
 
 “It’s… concerning.”
 
 
 cindy-03   ·   By the bench   ·   1.3 s
 Cue   Swayam — Cindy, I need to consume you to make a baby.
-Direction   One quick beat of disbelief as he grabs your arms.
+Direction   He grabs your arms. Blurt it out in one startled breath.
 
 “Bro, what?”
 
 
 cindy-04   ·   By the bench   ·   2.19 s
 Cue   Cindy — Bro, what?
-Direction   Push him away. Put the emphasis on “away.”
+Direction   Let “Ew!” slip out, then shout the rest as you pull away.
 
 “Ew! Get away from me!”
 
