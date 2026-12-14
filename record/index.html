@@ -82,6 +82,8 @@ button,select{padding-left:12px}button{padding-right:12px}.script-top{font-size:
 #progress{display:block;color:#c6d8e7;font-size:14px;font-weight:500;margin-top:2px}
 #send.batch{flex-basis:100%;width:100%;min-height:52px}
 .actions:has(.batch){flex-wrap:wrap}
+.badge{border:1px solid #ffcf8766;background:#ffcf8710;padding:5px 9px;border-radius:20px;white-space:nowrap;font:600 13px system-ui;letter-spacing:0;text-transform:none}
+#delivery.ok{text-align:center;padding:12px;margin:0}
 .actions:has(.batch:disabled) #next{background:transparent;color:#ffcf87;border:1px solid #a68a61}
 #delivery.ok{font-weight:600}
 #delivery a{display:inline-block;margin-left:10px}
@@ -89,7 +91,10 @@ dialog{border:1px solid #516681;background:#192c41;color:#f8f2e8;width:min(430px
 dialog::backdrop{background:#050d19b8}
 dialog h2{margin:0;font:normal 28px/1.15 Georgia}
 dialog p{color:#d6e0eb;font-size:16px;margin:14px 0}
-dialog button{flex:1}
+dialog .actions{flex-direction:column;align-items:stretch;gap:6px;margin-top:22px}
+dialog .actions button{white-space:normal;flex:none}
+#cancel{background:none;border:0;color:#ccdae9}
+#storage{color:#bccbdb;font-size:14px;max-width:44ch}
 #confirm{background:#96e3cc;color:#102830;border:0}
 #access{margin:20vh auto;text-align:center}
 </style>
@@ -127,13 +132,14 @@ dialog button{flex:1}
 <label class="option" hidden id="autoRow"><input type="checkbox" id="auto">Send each take on stop</label>
 <div class="tools"><button id="share" hidden>Share ZIP</button><button id="export">Download ZIP</button></div>
 <span id="receipt"></span>
+<p id="storage" hidden>Only Harish can play or download uploads in the inbox. They stay there until removed. This browser may also keep a copy.</p>
 <div class="links"><a href="Cast-script.pdf" target="_blank" rel="noopener">Cast script (PDF)</a><a href="Actor-scripts.zip">Scripts by role (ZIP)</a></div>
 </details>
 </footer>
-<dialog id="review" aria-labelledby="question" aria-describedby="disclosure retention">
+<dialog id="review" aria-labelledby="question" aria-describedby="disclosure">
 <h2 id="question"></h2>
-<p id="disclosure"></p><p id="retention"></p>
-<div class="actions"><button id="cancel" autofocus>Go back</button><button id="confirm">Upload</button></div>
+<p id="disclosure"></p>
+<div class="actions"><button id="confirm">Upload &amp; send</button><button id="cancel" autofocus>Go back</button></div>
 </dialog>
 </main>
 <p id="access" hidden role="status">Checking private link…</p>
@@ -182,6 +188,7 @@ if(rehearsal&&!privateRole(selected)){
 if(liveTest){
   roles[selected]=roles[selected].map(l=>({...l,id:'test'+l.id}))
   document.querySelector('header small').textContent='Live test'
+  document.querySelector('header small').classList.add('badge')
 }
 for(const name in roles)if(!singleRole||selected===name)role.add(new Option(name,name))
 role.value=selected||'Pranay'
@@ -191,6 +198,8 @@ if(singleRole){
   document.querySelector('.links').hidden=true
   el('assignment').textContent=selected
   el('identity').hidden=false
+  el('storage').hidden=!invited
+  if(invited&&!liveTest)document.querySelector('header small').hidden=true
 }
 if(rehearsal){
   const other=selected==='Mira'?'Cindy':'Mira'
@@ -267,20 +276,11 @@ function delivery(){
     queued?'':all?(rehearsal?'Test complete · Nothing uploaded':'All takes received'):
     failure?data.get(failure.id).problem:!connected&&!checking&&n?'Inbox offline. ZIP available in Options.':
     sent&&!unsent?(rehearsal?'Test complete · Nothing uploaded':'Take received'):''
-  if(singleRole&&all&&!rehearsal){
-    title.textContent='✓ All '+sent+' recordings received'
-    if(liveTest){
-      const open=document.createElement('a')
-      open.href=endpoint+'/?role='+requested
-      open.textContent='Open inbox'
-      open.target='_blank';open.rel='noopener noreferrer'
-      title.append(open)
-    }
-  }
+  if(singleRole&&all&&!rehearsal)title.textContent='✓ All '+sent+' recordings received'
   el('warning').textContent=!rehearsal&&n>sent&&(storageError||!db)?'Temporary recording. Save a ZIP before closing.':''
   if(singleRole){
     send.classList.add('batch')
-    send.hidden=rejected||all
+    send.hidden=rejected||all||!complete
     send.disabled=busy||checking||submitting||!!queued||(connected&&!complete)
     send.textContent=checking?'Connecting…':!connected?'Reconnect':queued?
       (rehearsal?'Testing ':'Uploading ')+(sent+1)+'/'+list.length+'…':
@@ -294,7 +294,8 @@ function delivery(){
   }
   el('autoRow').hidden=singleRole||locked()||!connected
   auto.disabled=busy
-  el('next').hidden=singleRole&&(complete||i===list.length-1)
+  el('next').hidden=singleRole&&complete
+  if(singleRole)el('next').disabled=busy||complete
 }
 function buttons(){
   role.disabled=select.disabled=busy
@@ -334,7 +335,10 @@ function show(){
 navigation()
 if(!singleRole)role.onchange=()=>{loadPreference();location.hash=role.value.toLowerCase();navigation();choose(0)}
 el('prev').onclick=()=>choose(i-1)
-el('next').onclick=()=>choose(i+1)
+el('next').onclick=()=>{
+  const next=i+1<lines().length?i+1:lines().findIndex(l=>!data.has(l.id))
+  if(next>=0)choose(next)
+}
 select.onchange=()=>choose(Number(select.value))
 auto.onchange=()=>{
   if(!singleRole)try{localStorage.setItem(autoKey(),auto.checked?'on':'off')}catch{}
@@ -427,12 +431,11 @@ send.onclick=()=>{
   if(!lines().every(l=>data.has(l.id)))return
   player.pause()
   const count=lines().filter(l=>!delivered(data.get(l.id))).length
-  const files=count+' '+selected+' '+(count===1?'recording':'recordings')
-  el('question').textContent=rehearsal?'Try submission?':'Upload '+files+'?'
-  el('disclosure').textContent=rehearsal?'This practice run stays in this tab. Nothing will be uploaded.':
-    'Only the director can play or download your '+(count===1?'take':'takes')+' in the private '+(liveTest?'test inbox.':'cast inbox.')
-  el('retention').textContent=rehearsal?'':'Uploads stay there until removed. This browser may also keep a copy.'
-  el('confirm').textContent=rehearsal?'Simulate':'Upload'
+  const files=count+(count===1?' recording':' recordings')
+  el('question').textContent=rehearsal?'Try submitting?':'Send your '+selected+' lines?'
+  el('disclosure').textContent=rehearsal?'Just practice. Nothing leaves this tab.':
+    'Harish can listen to your recordings and use them in the game.'
+  el('confirm').textContent=rehearsal?'Simulate':'Upload & send '+files
   review.showModal()
 }
 el('cancel').onclick=()=>review.close()
