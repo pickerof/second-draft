@@ -11,6 +11,6 @@ Open the game in a browser with WebGL 2. Headphones and a keyboard are recommend
 - In the bedroom, drag items to their outlines or hold W. Use A and D to choose a comforter. Tap Space to push and hold it when prompted to breathe.
 - Press P to pause, N to read the newspaper and M to mute. On touchscreens, use the stick and on-screen buttons.
 
-This repository contains the standalone playtest build. You can also download `index.html` and play offline. The game includes [Three.js](THREE-LICENSE.txt), embedded sound credits and captioned dialogue.
+This repository contains the standalone playtest build. You can also download `index.html` and play offline. The game includes [Three.js](THREE-LICENSE.txt), embedded sound credits, captioned dialogue and Pranay’s recorded performance.
 
 [Record your lines](https://pickerof.github.io/second-draft/record/) or download the [cast script](record/Cast-script.pdf) and [separate scripts by role](record/Actor-scripts.zip). Record & send delivers new takes when the director’s inbox is available. Returning actors can send saved lines from the original browser. Check for a receipt. If the inbox is offline, use Share ZIP or download the ZIP and send it to the director.
