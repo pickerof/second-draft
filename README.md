@@ -13,4 +13,4 @@ Open the game in a browser with WebGL 2. Headphones and a keyboard are recommend
 
 This repository contains the standalone playtest build. You can also download `index.html` and play offline. The game includes [Three.js](THREE-LICENSE.txt), embedded sound credits and captioned dialogue.
 
-[Record your lines](https://pickerof.github.io/second-draft/record/) or download the [cast script](record/Cast-script.pdf) and [separate scripts by role](record/Actor-scripts.zip). The booth saves takes on your device. Send your ZIP to the director when you finish.
+[Record your lines](https://pickerof.github.io/second-draft/record/) or download the [cast script](record/Cast-script.pdf) and [separate scripts by role](record/Actor-scripts.zip). Record & send delivers new takes when the director’s inbox is available. Returning actors can send saved lines from the original browser. Check for a receipt. If the inbox is offline, use Share ZIP or download the ZIP and send it to the director.
