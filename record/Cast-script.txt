@@ -115,21 +115,21 @@ Direction   You’re struggling to stay upright.
 swayam-07   ·   By the bench   ·   1.8 s
 Direction   You spot the red scarf.
 
-“Cindy?”
+“Haley?”
 
 
 swayam-08   ·   By the bench   ·   2.55 s
-Cue   Swayam — Cindy?
+Cue   Swayam — Haley?
 Direction   Make up your mind, under your breath.
 
 “I’m gonna do this.”
 
 
 swayam-09   ·   By the bench   ·   3.38 s
-Cue   Cindy — It’s… concerning.
+Cue   Haley — It’s… concerning.
 Direction   Say it directly, as if the decision is already made.
 
-“Cindy, I need to consume you to make a baby.”
+“Haley, I need to consume you to make a baby.”
 
 
 swayam-10   ·   Rooftop   ·   2.49 s
@@ -161,11 +161,11 @@ swayam-14   ·   Bedroom   ·   3.31 s
 Cue   Swayam — Oh, fuck.
 Direction   Say her name for the first time since the rooftop.
 
-“Cindy died for what?”
+“Haley died for what?”
 
 
 swayam-15   ·   Bedroom   ·   3.12 s
-Cue   Swayam — Cindy died for what?
+Cue   Swayam — Haley died for what?
 Direction   The question is for yourself.
 
 “What have I accomplished?”
@@ -209,31 +209,31 @@ Direction   Go quiet. Give him a second to answer after “okay?”
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-CINDY   /   4 lines
+HALEY   /   4 lines
 
-cindy-01   ·   By the bench   ·   3.6 s
+haley-01   ·   By the bench   ·   3.6 s
 Cue   Swayam — I’m gonna do this.
 Direction   Keep it low, like you’re bringing up something awkward.
 
 “Swayam, I read what you wrote in the newspaper.”
 
 
-cindy-02   ·   By the bench   ·   2.6 s
-Cue   Cindy — Swayam, I read what you wrote in the newspaper.
+haley-02   ·   By the bench   ·   2.6 s
+Cue   Haley — Swayam, I read what you wrote in the newspaper.
 Direction   Hold “It’s” while you search for a polite word.
 
 “It’s… concerning.”
 
 
-cindy-03   ·   By the bench   ·   1.3 s
-Cue   Swayam — Cindy, I need to consume you to make a baby.
+haley-03   ·   By the bench   ·   1.3 s
+Cue   Swayam — Haley, I need to consume you to make a baby.
 Direction   He grabs your arms. Blurt it out in one startled breath.
 
 “Bro, what?”
 
 
-cindy-04   ·   By the bench   ·   2.19 s
-Cue   Cindy — Bro, what?
+haley-04   ·   By the bench   ·   2.19 s
+Cue   Haley — Bro, what?
 Direction   Let “Ew!” slip out, then shout the rest as you pull away.
 
 “Ew! Get away from me!”
