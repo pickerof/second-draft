@@ -97,21 +97,38 @@ const lines=()=>roles[role.value],current=()=>lines()[i]
 const status=text=>el('info').textContent=text
 // The invitation stays in the fragment and in memory. Never save it with a take.
 const fragment=location.hash.slice(1),[requested,invite]=fragment.split('.',2)
-const invited=invite!==undefined
+const testRole=new URLSearchParams(location.search).get('test')
+const rehearsal=testRole!==null
+const invited=invite!==undefined&&!rehearsal
+const singleRole=invited||rehearsal
 const privateRole=name=>name==='Mira'||name==='Cindy'
-const selected=Object.keys(roles).find(k=>k.toLowerCase()===requested.toLowerCase())
+const selected=Object.keys(roles).find(k=>k.toLowerCase()===(testRole??requested).toLowerCase())
+if(rehearsal&&!privateRole(selected)){
+  location.replace('?test=cindy')
+  return
+}
 if(invited&&(!privateRole(selected)||!/^(mira|cindy)\.[a-f0-9]{40}$/.test(fragment))){
   document.querySelector('main').textContent='This recording link is incomplete. Ask your director for the full private link.'
   return
 }
-for(const name in roles)if(!invited||selected===name)role.add(new Option(name,name))
+for(const name in roles)if(!singleRole||selected===name)role.add(new Option(name,name))
 role.value=selected||'Pranay'
-const locked=()=>privateRole(role.value)&&!invited
-if(invited){
+const locked=()=>privateRole(role.value)&&!singleRole
+if(singleRole){
   role.parentElement.hidden=true
   document.querySelector('.links').hidden=true
   el('assignment').textContent='Recording as '+selected
   el('assignment').hidden=false
+}
+if(rehearsal){
+  const other=selected==='Mira'?'Cindy':'Mira'
+  const swap=document.createElement('a')
+  swap.href='?test='+other.toLowerCase()
+  swap.textContent='Try '+other
+  document.querySelector('header small').textContent='Test booth'
+  el('assignment').textContent='Test · '+selected
+  document.querySelector('.help').replaceChildren('Practice takes stay in this tab until you reload or switch roles. ',swap)
+  el('autoRow').lastChild.textContent=' Simulate sending when I stop recording'
 }
 window.addEventListener('hashchange',()=>{
   if(invited||location.hash.includes('.'))location.reload()
@@ -123,6 +140,7 @@ let takeJustRecorded=false
 const panel=document.querySelector('section')
 const autoKey=()=> 'incident-send-new-'+role.value
 function loadPreference(){
+  if(rehearsal){auto.checked=true;return}
   try{auto.checked=localStorage.getItem(autoKey())!=='off'}catch{auto.checked=true}
 }
 loadPreference()
@@ -150,7 +168,7 @@ function delivery(){
   }))
   el('count').textContent=n+' of '+list.length+' recorded'
   const take=data.get(current().id)
-  el('receipt').textContent=delivered(take)?'Receipt '+take.id.slice(0,8):''
+  el('receipt').textContent=delivered(take)?(rehearsal?'Test receipt ':'Receipt ')+take.id.slice(0,8):''
   const all=sent===list.length
   const title=el('delivery'),detail=el('detail')
   title.classList.toggle('ok',all)
@@ -176,13 +194,17 @@ function delivery(){
       else host.insertBefore(backup,document.querySelector('.help'))
     }
   }
-  if(storageError||!db){
+  if(rehearsal){
+    title.textContent=queued?'Simulating delivery…':sent?sent+' of '+list.length+' test takes received':'Test mode · No uploads'
+    detail.textContent='Sending is simulated. Your audio stays in this tab.'
+  }else if(storageError||!db){
     if(n&&!sent)title.textContent='Temporary take · Not saved'
     detail.textContent+=' Browser storage unavailable. Keep this tab open until you have a backup.'
   }
   send.hidden=locked()||rejected||checking||all||(!unsent&&connected)||!!queued
   send.classList.toggle('retry',!connected)
   send.textContent=!connected?'Reconnect to inbox':failed?'Retry unsent takes':'Send '+unsent+' saved '+(unsent===1?'take':'takes')+' privately'
+  if(rehearsal)send.textContent='Simulate sending '+unsent+' saved '+(unsent===1?'take':'takes')
   send.disabled=busy
   el('autoRow').hidden=locked()||!connected
   auto.disabled=busy
@@ -216,12 +238,12 @@ function show(){
   status(take?(take.peak<.015?'Very quiet. Check your microphone.':take.length>l.seconds+.8?'Long take. Check the timing on playback.':'Listen back or move to the next line.'):'Read the large line. Leave a short pause at each end.')
   buttons()
 }
-if(!invited)role.onchange=()=>{takeJustRecorded=false;loadPreference();i=0;location.hash=role.value.toLowerCase();show()}
+if(!singleRole)role.onchange=()=>{takeJustRecorded=false;loadPreference();i=0;location.hash=role.value.toLowerCase();show()}
 el('prev').onclick=()=>{i--;show()}
 el('next').onclick=()=>{i++;show()}
 select.onchange=()=>{i=Number(select.value);show()}
 auto.onchange=()=>{
-  try{localStorage.setItem(autoKey(),auto.checked?'on':'off')}catch{}
+  if(!rehearsal)try{localStorage.setItem(autoKey(),auto.checked?'on':'off')}catch{}
   buttons()
 }
 function save(id,take){
@@ -237,6 +259,7 @@ function save(id,take){
 const hex=buffer=>Array.from(new Uint8Array(buffer),x=>x.toString(16).padStart(2,'0')).join('')
 const uid=()=>hex(crypto.getRandomValues(new Uint8Array(16)))
 async function post(path,body,timeout=35000){
+  if(rehearsal)throw Error('Rehearsals cannot contact the inbox')
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout)
   try{
     const r=await fetch(endpoint+path,{method:'POST',body,credentials:'omit',redirect:'error',signal:controller.signal,referrerPolicy:'no-referrer'})
@@ -245,6 +268,7 @@ async function post(path,body,timeout=35000){
   }finally{clearTimeout(timer)}
 }
 async function connect(){
+  if(rehearsal){connected=true;buttons();return}
   if(checking||!endpoint)return
   checking=true;buttons()
   try{
@@ -277,13 +301,14 @@ async function flush(){
   uploading=true
   try{
     for(;;){
-      const job=[...data].find(([line,t])=>awaiting(t)&&(invited?line.startsWith(selected.toLowerCase()+'-'):!/^(cindy|mira)-/.test(line)))
+      const job=[...data].find(([line,t])=>awaiting(t)&&(singleRole?line.startsWith(selected.toLowerCase()+'-'):!/^(cindy|mira)-/.test(line)))
       if(!job)return
       const [line,take]=job
       for(let attempt=0;attempt<3;attempt++){
         if(data.get(line)!==take)break
         try{
-          await upload(line,take)
+          if(rehearsal)await new Promise(resolve=>setTimeout(resolve,450))
+          else await upload(line,take)
           take.received=endpoint
           break
         }catch(e){
@@ -453,6 +478,8 @@ busy=true;buttons()
 // Preserve the original database and keys, including phone recordings made
 // before private delivery existed. Only a prior send request can resume.
 function ready(){busy=false;show();connect()}
+// Keep both the rehearsal queue and its receipts in memory, away from real takes.
+if(rehearsal){ready();return}
 try{
   const request=indexedDB.open('incident-booth-v1',1)
   request.onupgradeneeded=()=>request.result.createObjectStore('takes')
