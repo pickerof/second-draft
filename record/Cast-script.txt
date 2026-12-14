@@ -213,13 +213,13 @@ CINDY   /   4 lines
 
 cindy-01   ·   By the bench   ·   3.6 s
 Cue   Swayam — I’m gonna do this.
-Direction   Recognize a classmate. Hesitate at the title.
+Direction   Recognize a classmate. Start tentatively, then tell him you’ve read it.
 
-“Swayam? I read your piece in Nigglect News.”
+“Swayam, I read what you wrote in the newspaper.”
 
 
 cindy-02   ·   By the bench   ·   2.6 s
-Cue   Cindy — Swayam? I read your piece in Nigglect News.
+Cue   Cindy — Swayam, I read what you wrote in the newspaper.
 Direction   Pick the kindest word you can find.
 
 “It’s… concerning.”
