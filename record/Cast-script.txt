@@ -78,28 +78,28 @@ Direction   Fold the paper as you say this to yourself. Class is starting.
 
 
 swayam-02   ·   Outside class   ·   3.3 s
-Cue   Mira — Hey, Swayam. You dropped your paper.
+Cue   Ashley — Hey, Swayam. You dropped your paper.
 Direction   Distracted. You barely register her.
 
 “Oh. Thanks.”
 
 
-swayam-03   ·   Outside class   ·   3.46 s
-Cue   Mira — Why are you asking people for free fetuses?
+swayam-03   ·   Outside class   ·   3.59 s
+Cue   Ashley — Why are you asking people for free fetuses?
 Direction   You’re trying to laugh it off.
 
-“It’s… it’s satire, Mira.”
+“It’s… it’s satire, Ashley.”
 
 
 swayam-04   ·   Outside class   ·   4.97 s
-Cue   Swayam — It’s… it’s satire, Mira.
+Cue   Swayam — It’s… it’s satire, Ashley.
 Direction   Brush it off and try to leave.
 
 “It’s not that deep. Thanks for bringing it back.”
 
 
 swayam-05   ·   Outside class   ·   3.84 s
-Cue   Mira — Hey. Are you okay? You’re shaking.
+Cue   Ashley — Hey. Are you okay? You’re shaking.
 Direction   End the conversation quietly.
 
 “I don’t want to talk about it.”
@@ -179,29 +179,29 @@ Direction   You’re too exhausted to raise your voice.
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-MIRA   /   4 lines
+ASHLEY   /   4 lines
 
-mira-01   ·   Outside class   ·   4.22 s
+ashley-01   ·   Outside class   ·   4.22 s
 Direction   Call his name over the hallway noise, then ease off.
 
 “Hey, Swayam. You dropped your paper.”
 
 
-mira-02   ·   Outside class   ·   3.3 s
+ashley-02   ·   Outside class   ·   3.3 s
 Cue   Swayam — Oh. Thanks.
 Direction   You just spotted his name. Stress “you.”
 
 “Wait. You wrote this?”
 
 
-mira-03   ·   Outside class   ·   4.66 s
-Cue   Mira — Wait. You wrote this?
+ashley-03   ·   Outside class   ·   4.66 s
+Cue   Ashley — Wait. You wrote this?
 Direction   Lower your voice on “free fetuses” so nobody else hears.
 
 “Why are you asking people for free fetuses?”
 
 
-mira-04   ·   Outside class   ·   4.09 s
+ashley-04   ·   Outside class   ·   4.09 s
 Cue   Swayam — It’s not that deep. Thanks for bringing it back.
 Direction   Go quiet. Give him a second to answer after “okay?”
 
