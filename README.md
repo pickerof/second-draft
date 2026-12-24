@@ -2,6 +2,8 @@
 
 [Play the full campaign](https://pickerof.github.io/second-draft/)
 
+[Watch the new Part 2 gameplay reel](gameplay.mp4)
+
 A standalone offline WebGL story and factory simulator. **Begin** starts the narrative at Sweeney Hall. **Build a factory** jumps straight to June Works.
 
 Open the site in Chrome with WebGL 2 and graphics acceleration enabled. Press **V** for reduced effects. Progress saves in the browser for this site.
