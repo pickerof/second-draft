@@ -11,6 +11,6 @@ Open the game in a browser with WebGL 2. Headphones and a keyboard are recommend
 - In the bedroom, drag items to their outlines or hold W. Use A and D to choose a comforter. Tap Space to push and hold it when prompted to breathe.
 - Press P to pause, N to read the newspaper and M to mute. On touchscreens, use the stick and on-screen buttons.
 
-This repository contains the standalone playtest build. You can also download `index.html` and play offline. The game includes [Three.js](THREE-LICENSE.txt), embedded sound credits, captioned dialogue and recorded performances for Pranay and Cindy. Swayam, Ashley and the other students use temporary AI voices for this playtest.
+This repository contains the standalone playtest build, including the rebuilt Milpitas house interior and Part 2 investigation. You can also download `index.html` and play offline. The game includes [Three.js](THREE-LICENSE.txt), embedded sound credits, captioned dialogue and recorded performances for Pranay and Cindy. Swayam, Ashley and the other students use temporary AI voices for this playtest.
 
 The recording booth saves takes on your device. Review your lines, then share the ZIP with the director or download it and send it yourself. Nothing uploads automatically.
