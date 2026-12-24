@@ -1,18 +1,13 @@
-# Swayam Chance
+# Swayam’s Incident
 
-[Play the full campaign](https://pickerof.github.io/second-draft/)
+[Play the game](https://pickerof.github.io/second-draft/)
 
-[Watch the new Part 2 gameplay reel](gameplay.mp4)
+A third-person psychological horror game set at sunset on a fictionalized San José State campus. All characters and events are fictional. The game includes a frightening pursuit, intense visual effects, body horror and imagined infant loss.
 
-A standalone offline WebGL story and factory simulator. **Begin** starts the narrative at Sweeney Hall. **Build a factory** jumps straight to June Works.
+Open the game in Chrome with WebGL 2. Headphones and a keyboard are recommended. Press **V** for reduced effects.
 
-Open the site in Chrome with WebGL 2 and graphics acceleration enabled. Press **V** for reduced effects. Progress saves in the browser for this site.
+The site serves the current standalone playtest build. You can also download `index.html` and play offline. Progress saves in the browser for this site.
 
-This fictional work includes flashing imagery, body horror and imagined infant loss. It uses no real instructor, class incident or personal reference material.
+[Watch the Part 2 gameplay reel](gameplay.mp4)
 
-## Other builds
-
-- [Swayam’s Incident prologue](incident.html)
-- [Download the full game](index.html)
-
-The files are standalone and work offline after download. The public site contains only the built game files and the local recording booth. No source modules or private takes are published.
+The recording booth saves takes on your device. Nothing uploads automatically.
